@@ -55,4 +55,6 @@ stm32h723_car2\test_task.o: ./UserCode/Modlues/Device/Inc/DJI.h
 stm32h723_car2\test_task.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdbool.h
 stm32h723_car2\test_task.o: ./UserCode/test/motor/motor_test.h
 stm32h723_car2\test_task.o: ./UserCode/BSP/Inc/BSP_Time.h
+stm32h723_car2\test_task.o: ./UserCode/Apps/Inc/dm_control.h
+stm32h723_car2\test_task.o: ./UserCode/Modlues/Device/Inc/dm_motor.h
 stm32h723_car2\test_task.o: ../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h

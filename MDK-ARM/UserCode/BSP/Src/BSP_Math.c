@@ -1379,3 +1379,17 @@ float GIMBAL_WaveTrapezoid(void)
 
     return GIMBAL_TRAP_DOWN_VALUE;
 }
+
+
+/**
+ * @brief 一阶低通滤波
+ * @return 
+ */
+float FirstOrderFilter(float new_value) {
+    // 核心公式
+	  float last_filtered_value = LAST_F_VALUE;
+    float filtered_value = ALPHA * new_value + (1.0f - ALPHA) * last_filtered_value;
+    // 更新历史值
+    last_filtered_value = filtered_value;
+    return filtered_value;
+}

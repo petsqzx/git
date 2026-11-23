@@ -5,6 +5,7 @@
 #include "CanManage.h"
 #include "motor_test.h"
 #include "BSP_Time.h"
+#include "dm_control.h"
 // 提供文件
 #include "cmsis_os2.h"
 #include <stdint.h>
@@ -19,7 +20,8 @@ void Test_Task(void *argument);
  */
 uint8_t Test_TaskCreate(void)
 {
-	Motor_QuickTest_Init();  
+	Motor_QuickTest_Init();
+ 
   if(BSP_CAN_StartSelected(BSP_CAN_CHANNEL_2)!=HAL_OK) return 0U;
   const osThreadAttr_t Test_attributes = {
     .name = "Test",
@@ -34,9 +36,11 @@ uint8_t Test_TaskCreate(void)
 void Test_Task(void *argument)
 {
   (void)argument;
+
   Uart_Init_DMA(&huart3);
   for (;;)
   {
+
     Tim_Updata();
     Motor_QuickTest_Loop();
     Motor_DebugVofa(&test_motor1);

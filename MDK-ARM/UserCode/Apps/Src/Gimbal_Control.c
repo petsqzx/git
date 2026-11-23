@@ -7,6 +7,7 @@
 #include <math.h>
 #include <string.h>
 
+
 static void GIMBAL_UpdatePitchLimit(GIMBAL_Control_t *gimbal);
 
 /* ======================== 模块变量 ======================== */
@@ -160,7 +161,7 @@ static void GIMBAL_UpdateFeedback(GIMBAL_Control_t *gimbal, const IMU_Data *imu)
     GIMBAL_UpdateAxis(gimbal);
     GIMBAL_UpdateWorldData(gimbal);
     GIMBAL_UpdateChassisData(gimbal);
-    GIMBAL_UpdatePitchLimit(gimbal);
+  //  GIMBAL_UpdatePitchLimit(gimbal);
     GIMBAL_UpdateCMD(gimbal);
 }
 
@@ -204,27 +205,42 @@ static void GIMBAL_EnterMode(GIMBAL_Control_t *gimbal, GIMBAL_Mode_t mode)
  */
 static void GIMBAL_ControlNormal(GIMBAL_Control_t *gimbal)
 {
-    if (gimbal->target.pitch < gimbal->limit.pitch_min)
-        gimbal->target.pitch = gimbal->limit.pitch_min;
-    if (gimbal->target.pitch > gimbal->limit.pitch_max)
-        gimbal->target.pitch = gimbal->limit.pitch_max;
+//    if (gimbal->target.pitch < gimbal->limit.pitch_min)
+//        gimbal->target.pitch = gimbal->limit.pitch_min;
+//    if (gimbal->target.pitch > gimbal->limit.pitch_max)
+//        gimbal->target.pitch = gimbal->limit.pitch_max;
+
 
     PID_Angle_E(&gimbal->pid.yaw_position, gimbal->target.yaw, -vision_data.feedback_yaw_deg);               //add_vision
     PID_Angle_E(&gimbal->pid.pitch_position, gimbal->target.pitch, -vision_data.feedback_pitch_deg);
 
-    float pitch_fdfor = GIMBAL_PitchFeedForwardCalculateDown(gimbal->axis.pitch);
-    gimbal->pid.pitch_position.PID_Out +=  pitch_fdfor;
-    gimbal->pid.pitch_position.PID_Out = Clamp(
-        gimbal->pid.pitch_position.PID_Out,
-        -GIMBAL_ANGLE_MAX_OUTPUT,
-        GIMBAL_ANGLE_MAX_OUTPUT
-    );
+ //   float pitch_fdfor = GIMBAL_PitchFeedForwardCalculateDown(gimbal->axis.pitch);
+#if 1
+		float pitch_fdfor=0.0f;
+	  if(gimbal->motors.pitch.feedback.rpm > 0.0f)
+		{
+			pitch_fdfor = GIMBAL_PitchFeedForwardCalculateDown(gimbal->axis.pitch);
+		}
+		else pitch_fdfor = GIMBAL_PitchFeedForwardCalculateUp(gimbal->axis.pitch);
+#endif
+   // gimbal->pid.pitch_position.PID_Out +=  pitch_fdfor;
+    
 
     PID_DOM_E(&gimbal->pid.yaw_speed,
               GIMBAL_YAW_DIRECTION * gimbal->pid.yaw_position.PID_Out,
               gimbal->motors.yaw.feedback.rpm);
+		PID_DOM_E(&gimbal->pid.pitch_speed,
+              GIMBAL_YAW_DIRECTION * gimbal->pid.pitch_position.PID_Out,
+              gimbal->motors.pitch.feedback.rpm);
+		
+		gimbal->pid.pitch_speed.PID_Out = Clamp(
+        gimbal->pid.pitch_speed.PID_Out,
+        -GIMBAL_ANGLE_MAX_OUTPUT,
+        GIMBAL_ANGLE_MAX_OUTPUT
+    );
+		
     DJI_Fun.DJI_Fill(&gimbal->motors.yaw, gimbal->pid.yaw_speed.PID_Out);
-    DJI_Fun.DJI_Fill(&gimbal->motors.pitch, gimbal->pid.pitch_position.PID_Out);
+    DJI_Fun.DJI_Fill(&gimbal->motors.pitch, gimbal->pid.pitch_speed.PID_Out);
 }
 
 /**
@@ -335,9 +351,10 @@ void GIMBAL_Init(GIMBAL_Control_t *gimbal)
 //    PID_Init(&gimbal->pid.pitch_speed, 600.0f, 0.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 0.2f);
 	
 		PID_Init(&gimbal->pid.yaw_position, 10.0f, 10.0f, 0.2f, 3.0f, 10.0f, 2000.0f, 1.0f);
-    PID_Init(&gimbal->pid.pitch_position, 800.0f, 100.0f, 20.0f, 4.0f, 10.0f, GM6020_MAX_V, 0.1f);
+    PID_Init(&gimbal->pid.pitch_position, 5.0f, 0.0f, 0.0f, 4.0f, 10.0f, GM6020_MAX_V, 0.1f);
     PID_Init(&gimbal->pid.yaw_speed, 70.0f, 100.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 1.0f);
-    PID_Init(&gimbal->pid.pitch_speed, 100.0f, 400.0f, 0.02f, 3.0f, 200.0f, GM6020_MAX_V, 1.0f);
+    PID_Init(&gimbal->pid.pitch_speed, 850.0f, 10.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 1.0f);
+	//pitch_speed,kp850,ki10     pitch_position ,kp 5 
 
     gimbal->axis.yaw_center_ecd = GIMBAL_YAW_CENTER_ECD;
     gimbal->axis.pitch_center_ecd = GIMBAL_PITCH_CENTER_ECD;
@@ -383,7 +400,7 @@ void GIMBAL_CheckOnline(GIMBAL_Control_t *gimbal)
  * @brief 拟合计算pitch重力前馈输出up
  * @param pitch 当前反馈pitch角度，deg
  */
-float GIMBAL_PitchFeedForwardCalculateUp(float pitch)
+float GIMBAL_PitchFeedForwardCalculate(float pitch)
 {
     //一阶傅里叶
 #if GIMBAL_FT_PITCH
@@ -394,7 +411,32 @@ float GIMBAL_PitchFeedForwardCalculateUp(float pitch)
 #endif    
     //一阶线性函数
 #if GIMBAL_L1_PITCH
-    float output = 118.1f * pitch + (-1298);
+    float output =  -132.0f * pitch + (-1003.0f);
+    output = Clamp(output, -GIMBAL_PITCH_Gfd_L1_max, GIMBAL_PITCH_Gfd_L1_max);
+#endif
+    return output;
+}
+
+
+//上升：`I3 = −382.661 × I1 + 329.355`
+//下降：`I3 = −338.108 × I1 − 3617.981`
+
+/**
+ * @brief 拟合计算pitch重力前馈输出up
+ * @param pitch 当前反馈pitch角度，deg
+ */
+float GIMBAL_PitchFeedForwardCalculateDown(float pitch)
+{
+    //一阶傅里叶
+#if GIMBAL_FT_PITCH
+    float rad = pitch * DEG2RAD;
+    float output = GIMBAL_PITCH_Gfd_FT_a* sinf(rad) +
+                   GIMBAL_PITCH_Gfd_FT_b * cosf(rad) + GIMBAL_PITCH_Gfd_FT_c;
+    output = Clamp(output, -GIMBAL_PITCH_Gfd_FT_max, GIMBAL_PITCH_Gfd_FT_max);
+#endif    
+    //一阶线性函数
+#if GIMBAL_L1_PITCH
+    float output = -382.661f * pitch + (329.355f);
     output = Clamp(output, -GIMBAL_PITCH_Gfd_L1_max, GIMBAL_PITCH_Gfd_L1_max);
 #endif
     return output;
@@ -410,7 +452,7 @@ float GIMBAL_PitchFeedForwardCalculateUp(float pitch)
  * @brief 拟合计算pitch重力前馈输出down
  * @param pitch 当前反馈pitch角度，deg
  */
-float GIMBAL_PitchFeedForwardCalculateDown(float pitch)
+float GIMBAL_PitchFeedForwardCalculateUp(float pitch)
 {
     //一阶傅里叶
 #if GIMBAL_FT_PITCH
@@ -421,7 +463,7 @@ float GIMBAL_PitchFeedForwardCalculateDown(float pitch)
 #endif    
     //一阶线性函数
 #if GIMBAL_L1_PITCH
-    float output = -132.0f * pitch + (-1003.0f);
+    float output = -338.108f * pitch + (-3617.981f);
     output = Clamp(output, -GIMBAL_PITCH_Gfd_L1_max, GIMBAL_PITCH_Gfd_L1_max);
 #endif
     return output;
@@ -467,21 +509,23 @@ float GIMBAL_YawFeedForwardCalculate(float angle_deg,float target_rpm)
 	return output;	
 }
 
-/**
- * @brief 根据机械剩余行程估算视觉控制坐标下的 pitch 限位
- * @note 适用于底盘基本水平，编码器角减小对应抬升的情况
- */
-static void GIMBAL_UpdatePitchLimit(GIMBAL_Control_t *gimbal)
-{
-	
-    float pitch_feedback = -vision_data.feedback_pitch_deg;
-    float pitch_axis = gimbal->axis.pitch;
-    float mechanical_min = gimbal->limit.mechanical_min;
-    float mechanical_max = gimbal->limit.mechanical_max;
 
-    /* 编码器角减小为抬升，取负后的视觉控制角增大为抬升 */
-    gimbal->limit.pitch_min =
-        pitch_feedback - (mechanical_max - pitch_axis);
-    gimbal->limit.pitch_max =
-        pitch_feedback - (mechanical_min - pitch_axis);
-}
+
+
+///**
+// * @brief 根据机械剩余行程估算视觉控制坐标下的 pitch 限位
+// * @note 底盘基本水平，取负后的视觉角与编码器角同方向
+// */
+//static void GIMBAL_UpdatePitchLimit(GIMBAL_Control_t *gimbal)
+//{
+//    float pitch_feedback = -vision_data.feedback_pitch_deg;
+//    float pitch_axis = gimbal->axis.pitch;
+//    float mechanical_min = gimbal->limit.mechanical_min;
+//    float mechanical_max = gimbal->limit.mechanical_max;
+
+//    /* 两套角度同方向，世界控制角变化量等于机械角变化量 */
+//    gimbal->limit.pitch_min =
+//        pitch_feedback + (mechanical_min - pitch_axis);
+//    gimbal->limit.pitch_max =
+//        pitch_feedback + (mechanical_max - pitch_axis);
+//}

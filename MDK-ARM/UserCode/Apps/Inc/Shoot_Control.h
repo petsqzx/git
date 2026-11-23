@@ -26,7 +26,7 @@ extern "C" {
 #define SHOOT_JAM_CURRENT              3000.0f                                 //过流保护电流
 #define SHOOT_JAM_RPM                  1000.0f                                 //过流保护速度下限检测
 #define SHOOT_FEEDER_GEAR_RATIO        132                                     //减速比(转子到拨盘)
-#define SHOOT_FEED_DEG_PER_SHOT        45.0f                                   //每发转动角度(单位：度;拨盘侧多圈角度;正负号表示拨盘转动方向)   360°/齿轮数
+#define SHOOT_FEED_DEG_PER_SHOT        36.0f                                   //每发转动角度(单位：度;拨盘侧多圈角度;正负号表示拨盘转动方向)   360°/齿轮数
 #define SHOOT_FEED_READY_DEG           300.0f                                  //到位容忍角度(单位：度;电机侧多圈角度)
 #define SHOOT_FEED_READY_RPM           500.0f                                  //到位容忍速度(单位：rpm)
 #define SHOOT_JAM_THRESHOLD            300                                     //卡弹判定时间(单位：ms)

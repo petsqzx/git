@@ -5,6 +5,7 @@
 #include "BSP_Time.h"
 #include "BSP_Math.h"
 #include "Gimbal_Control.h"
+#include "gimbal_trajectory.h"
 // 提供文件
 #include "cmsis_os2.h"
 #include "math.h"
@@ -21,7 +22,7 @@ void Gimbal_Task(void *argument);
 #if GIMBAL_DEBUG_SINGLE_MOTOR
 //pitch测试
 static volatile float pitch_test_deg = 0.0f; //单电机模式的编码器目标角度
-static volatile float pitch_test_rpm = 10.0f;
+static volatile float pitch_test_rpm = 0.0f;
 static volatile float pitch_test_V = 0.0f;
 static volatile float pitch_fdfor;
 static volatile float pitch_output;
@@ -58,11 +59,13 @@ uint8_t Gimbal_TaskCreate(void)
 void Gimbal_Task(void *argument)
 {
     (void)argument;
+    DM_Motor_Init();
+    DM_Motor_Enable();
 #if GIMBAL_DEBUG
    // uint32_t last_wake_time = osKernelGetTickCount();
 #endif
 #if GIMBAL_DEBUG_VOFA
-    Uart_Init_DMA(&huart3);                //add_vision
+    //Uart_Init_DMA(&huart3);                //add_vision
 #endif
     for (;;)
     {
@@ -70,12 +73,12 @@ void Gimbal_Task(void *argument)
         gimbal_api.check_online(&gimbal);
 
 #if GIMBAL_DEBUG_TRACK_WAVA
-        sin_target_output = GIMBAL_WaveStep();            //输出波形change
+        sin_target_output = GIMBAL_WaveSweep();            //输出波形change
 #endif
 
 #if GIMBAL_DEBUG_SINGLE_MOTOR
 #if GIMBAL_DEBUG_TRACK_WAVA
-        GIMBAL_DebugSingleMotor(&gimbal,pitch_test_rpm,pitch_test_deg,yaw_test_rpm,yaw_test_deg);
+        GIMBAL_DebugSingleMotor(&gimbal,pitch_test_rpm,sin_target_output,yaw_test_rpm,yaw_test_deg);
 #else
         GIMBAL_DebugSingleMotor(&gimbal,pitch_test_rpm,pitch_test_deg,yaw_test_rpm,yaw_test_deg);
         
@@ -147,25 +150,47 @@ static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_targe
     if ( control->motors.pitch.online && control->motors.yaw.online)
     {
         /*================pitch调试赋值区====================*/
-        PID_Angle_E(&control->pid.pitch_position, control->target.pitch, control->axis.pitch);
+       // PID_Angle_E(&control->pid.pitch_position, control->target.pitch, control->axis.pitch);
         //PID_Base_E(&control->pid.pitch_speed, control->pid.pitch_position.PID_Out,control->motors.pitch.observer.dq_est);
         
-        pitch_fdfor = GIMBAL_PitchFeedForwardCalculateDown(control->axis.pitch);
-        pitch_output = control->pid.pitch_position.PID_Out + pitch_fdfor;
+			             //add_vision
+#if GIMBAL_DEBUG_SMOOTH
+
+			control->target.pitch = GIMBAL_SmoothPitchSigmoid((float)control->target.pitch);
+
+#endif			
+			 PID_Angle_E(&control->pid.pitch_position, control->target.pitch, control->axis.pitch);
+			// PID_DOM_E(&control->pid.pitch_speed,control->pid.pitch_position.PID_Out,control->motors.pitch.feedback.rpm);
+			PID_Base_E(&control->pid.pitch_speed, control->pid.pitch_position.PID_Out,control->motors.pitch.observer.dq_est);
+			
+#if 1
+	  if(control->motors.pitch.feedback.rpm > 0.0f)
+		{
+			pitch_fdfor = GIMBAL_PitchFeedForwardCalculateDown(control->axis.pitch);
+		}
+		else pitch_fdfor = GIMBAL_PitchFeedForwardCalculateUp(control->axis.pitch);
+#endif
+		
+       // pitch_fdfor = GIMBAL_PitchFeedForwardCalculate(control->axis.pitch);
+        pitch_output = control->pid.pitch_speed.PID_Out ;
 			 // pitch_output =  pitch_fdfor;
-		pitch_output = Clamp(pitch_output, -GM6020_MAX_V, GM6020_MAX_V);
+			pitch_output = Clamp(pitch_output, -GM6020_MAX_V, GM6020_MAX_V);
       
          /*================yaw调试赋值区====================*/
      //  PID_Angle_E(&control->pid.yaw_position,control->target.yaw,control->axis.yaw);
      //  PID_DOM_E(&control->pid.yaw_speed,control->pid.yaw_position.PID_Out,control->motors.yaw.observer.dq_est);
-        PID_Base_E(&control->pid.yaw_speed ,control->target.yaw,control->motors.yaw.observer.dq_est);
+     //   PID_Base_E(&control->pid.yaw_speed ,control->target.yaw,control->motors.yaw.observer.dq_est);
 
+			PID_Angle_E(&control->pid.yaw_position, -vision_data.target_yaw_deg, -vision_data.feedback_yaw_deg);  
+		  PID_DOM_E(&control->pid.yaw_speed,
+              GIMBAL_YAW_DIRECTION * control->pid.yaw_position.PID_Out,
+              control->motors.yaw.feedback.rpm);
      //  yaw_fdfor = GIMBAL_YawFeedForwardCalculate(control->axis.yaw,yaw_target_rpm);
 		    yaw_output = control->pid.yaw_speed.PID_Out;
         yaw_output = Clamp(yaw_output, -GM6020_MAX_V, GM6020_MAX_V);
 
         DJI_Fun.DJI_Fill(&control->motors.yaw, 0.0f);
-		DJI_Fun.DJI_Fill(&control->motors.pitch, pitch_output);
+	   	DJI_Fun.DJI_Fill(&control->motors.pitch, pitch_output);
     }
     else
     {
@@ -199,14 +224,14 @@ static void GIMBAL_DebugVofa(const GIMBAL_Control_t *control, const IMU_Data *im
 //        last_vofa_tick = vofa_tick;
         
         float data[8] = {
-            (float)pitch_test_deg,
+            (float)control->target.pitch,
             (float)control->axis.pitch,
             (float)control->motors.pitch.feedback.current,
             (float)pitch_output,
-			      (float)control->target.yaw *RADS2RPM,
-            (float)vision_data.feedback_yaw_deg,
-            (float)yaw_output,
-            (float)control->axis.yaw
+			      (float)sin_target_output,
+            (float)control->pid.pitch_position.PID_Out,
+            (float)control->pid.pitch_speed.PID_Out,
+						(float)HAL_GetTick()
         };
         Vofa_SendFloat(&huart3, data, 8U);
    // }
@@ -215,53 +240,3 @@ static void GIMBAL_DebugVofa(const GIMBAL_Control_t *control, const IMU_Data *im
 
 
 
-/**
- * @brief 计算 yaw 正向运动的电压前馈指令
- * @param angle_deg yaw 相对角度，单位 deg，与采样时零点及方向一致
- * @param target_rpm yaw 目标转速，单位 rpm，仅适用于正向运动
- * @return 电压前馈指令；参数非法或目标非正向时返回零
- */
-static float GIMBAL_CalculateYawFeedforward(float angle_deg,
-                                          float target_rpm)
-{
-    if (!isfinite(angle_deg) || !isfinite(target_rpm))
-    {
-        return 0.0f;
-    }
-
-    if (target_rpm <= 0.0f)
-    {
-        return 0.0f;
-    }
-
-    float angle_rad = angle_deg * 0.01745329252f;
-
-    float output = 2068.694f
-                 - 525.757f * cosf(angle_rad)
-                 - 210.474f * sinf(angle_rad)
-                 - 124.995f * cosf(2.0f * angle_rad)
-                 - 133.186f * sinf(2.0f * angle_rad)
-                 + 174.922f * target_rpm;
-
-    output = Clamp(output,-15000,15000);
-    return output;
-}
-
-
-// static float GIMBAL_Resistfd2(float angle_deg,float target_rads)
-// {
-// 	if (!isfinite(angle_deg) || !isfinite(target_rads))
-//     {
-//         return 0.0f;
-//     }
-
-//     if (target_rads <= 0.0f)
-//     {
-//         return 0.0f;
-//     }
-		
-// 		//float output = 29841.0f + 0.0239f*angle_deg - 595.3978f*target_rads;
-// 		float output = 34410.0f + 0.007439f*angle_deg - 686.6f*target_rads;
-// 		output = Clamp(output,-15000,15000);
-// 		return output;	
-// }

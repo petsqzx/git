@@ -7,6 +7,7 @@
 #include "BSP_UART.h"
 #include "usart.h"
 #include "BSP_Time.h"
+#include "Gimbal_control.h"
 //#include "Remote.h"
 //#include "DevicesMonitor.h"
 //#include "JudgeSystem.h"
@@ -26,10 +27,10 @@ static osThreadId_t DataHandle;
 static bool VISION_LinkInit(void);
 static void VISION_LinkPoll(void);
 void Data_Task(void *argument);
-
+static void GIMBAL_DebugVofa1(const GIMBAL_Control_t *control, const IMU_Data *imu_data);
 
 /**
- * @brief 创建发射任务
+ * @brief 创建接受数据任务
  */
 uint8_t Data_TaskCreate(void)
 {
@@ -88,7 +89,8 @@ void Data_Task(void *argument)
     //    Ctrl_Cmds_Fun.Ctrl_Cmds_Update(&ctrl);
     //    设备监控
     //    DevicesMonitor_Fun.Devices_Check();
-
+				//GIMBAL_DebugVofa1(&gimbal,&imu);                       //add_vision
+				
        osDelay(1);
    }
 }
@@ -131,4 +133,28 @@ static void VISION_LinkPoll(void)
     uint32_t now_ms = HAL_GetTick();
     VISION_PROTOCOL_CheckTimeout(&vision_parser, now_ms);
     VISION_PROTOCOL_GetData(&vision_parser, now_ms, &vision_data);
+}
+
+/** @brief 发送一次VOFA调试数据，在本周期控制后调用 */
+static void GIMBAL_DebugVofa1(const GIMBAL_Control_t *control, const IMU_Data *imu_data)
+{
+    //每10ms发送一次
+    // static uint32_t last_vofa_tick;
+    // uint32_t vofa_tick = HAL_GetTick();
+    // if ((uint32_t)(vofa_tick - last_vofa_tick) >= 10U)
+    // {
+//        last_vofa_tick = vofa_tick;
+        
+        float data[8] = {
+            (float)-vision_data.target_pitch_deg,
+            (float)-vision_data.feedback_pitch_deg,
+            (float)control->motors.pitch.feedback.current,
+            (float)control->pid.pitch_position.PID_Out,
+			      (float)-vision_data.target_yaw_deg ,
+            (float)-vision_data.feedback_yaw_deg,
+            (float)control->motors.yaw.feedback.current,
+            (float)control->pid.yaw_speed.PID_Out
+        };
+        Vofa_SendFloat(&huart3, data, 8U);
+   // }
 }

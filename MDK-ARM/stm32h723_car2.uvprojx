@@ -750,6 +750,11 @@
               <FileType>5</FileType>
               <FilePath>.\UserCode\Apps\Inc\Shoot_Control.h</FilePath>
             </File>
+            <File>
+              <FileName>dm_control.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\UserCode\Apps\Src\dm_control.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -804,6 +809,21 @@
               <FileName>vision_protocol.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\UserCode\Modlues\Device\Inc\vision_protocol.h</FilePath>
+            </File>
+            <File>
+              <FileName>gimbal_trajectory.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\UserCode\Modlues\Algorithm\Src\gimbal_trajectory.c</FilePath>
+            </File>
+            <File>
+              <FileName>gimbal_trajectory.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\UserCode\Modlues\Algorithm\Inc\gimbal_trajectory.h</FilePath>
+            </File>
+            <File>
+              <FileName>dm_motor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\UserCode\Modlues\Device\Src\dm_motor.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -1,5 +1,6 @@
 #include "CanManage.h"
-
+#include "dm_motor.h"
+#include "dm_control.h"
 /* ======================== 私有变量 ======================== */
 
 typedef struct
@@ -31,6 +32,7 @@ static void CANMANAGE_DispatchFrame(FDCAN_HandleTypeDef *hfdcan,
         }
     }
 }
+
 
 static void CANMANAGE_ReadFifo(FDCAN_HandleTypeDef *hfdcan, uint32_t fifo)
 {

@@ -13,6 +13,7 @@
 #define GIMBAL_DEBUG_VOFA                    (1 && GIMBAL_DEBUG)
 #define GIMBAL_DEBUG_TRACK_WAVA               (1 && GIMBAL_DEBUG)
 #define GIMBAL_DEBUG_SINGLE_MOTOR            (1 && GIMBAL_DEBUG)
+#define GIMBAL_DEBUG_SMOOTH                  (1 && GIMBAL_DEBUG)
 
 //#define GIMBAL_WAVA_LINE_SIN  (0 && GIMBAL_DEBUG_TRACK_WAVA)
 //#define GIMBAL_WAVA_HZ_SIN    (0 && GIMBAL_DEBUG_TRACK_WAVA)

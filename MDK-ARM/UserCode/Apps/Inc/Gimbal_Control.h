@@ -18,7 +18,7 @@ extern "C" {
 #define GIMBAL_PITCH_MAX_DEG       (14.8203f)  //低头限位
 //#define GIMBAL_YAW_CENTER_ECD      (6844)      //yaw机械零点编码器值，绝对编码器
 #define GIMBAL_YAW_CENTER_ECD      (6010)      //add_vision
-#define GIMBAL_PITCH_CENTER_ECD    (1340)      //pitch机械零点编码器值
+#define GIMBAL_PITCH_CENTER_ECD    (1319)      //pitch机械零点编码器值
 #define GIMBAL_YAW_DIRECTION        (1)         //yaw方向
 #define GIMBAL_PITCH_DIRECTION      (1)         //pitch方向
 #define GIMBAL_ENCODER_RESOLUTION  (8192.0f)   //电机编码器一圈计数
@@ -167,6 +167,7 @@ void GIMBAL_Update(GIMBAL_Control_t *gimbal, const IMU_Data *imu);
 
 void GIMBAL_CheckOnline(GIMBAL_Control_t *gimbal);
 
+float GIMBAL_PitchFeedForwardCalculate(float pitch);
 float GIMBAL_PitchFeedForwardCalculateUp(float pitch);
 float GIMBAL_PitchFeedForwardCalculateDown(float pitch);
 

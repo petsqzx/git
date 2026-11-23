@@ -1552,8 +1552,8 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF)
 I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
 I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
-F (.\UserCode\BSP\Src\BSP_Math.c)(0x6AF87884)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\bsp_math.o --omf_browse stm32h723_car2\bsp_math.crf --depend stm32h723_car2\bsp_math.d)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+F (.\UserCode\BSP\Src\BSP_Math.c)(0x6AFDD3EC)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\bsp_math.o --omf_browse stm32h723_car2\bsp_math.crf --depend stm32h723_car2\bsp_math.d)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (../Core/Inc/main.h)(0x6AE73CD6)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6AE5B2C6)
 I (../Core/Inc/stm32h7xx_hal_conf.h)(0x6AE5B2FA)
@@ -1650,7 +1650,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (D:\Keil5New\ARM\ARMCC\include\stdio.h)(0x588B8344)
 I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
@@ -1702,13 +1702,13 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6AE5B2C4)
 F (.\UserCode\BSP\Inc\BSP_CAN.h)(0x6AE5A937)()
 F (.\UserCode\BSP\Inc\BSP_CAN_Config.h)(0x6AE9C764)()
-F (.\UserCode\BSP\Inc\BSP_Math.h)(0x6AFC3DE3)()
-F (.\UserCode\Apps\Src\CanManage.c)(0x6AF04801)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\canmanage.o --omf_browse stm32h723_car2\canmanage.crf --depend stm32h723_car2\canmanage.d)
+F (.\UserCode\BSP\Inc\BSP_Math.h)(0x6B0089BC)()
+F (.\UserCode\Apps\Src\CanManage.c)(0x6B02E4DA)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\canmanage.o --omf_browse stm32h723_car2\canmanage.crf --depend stm32h723_car2\canmanage.d)
 I (./UserCode/Apps/Inc/CanManage.h)(0x6AF88346)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/main.h)(0x6AE73CD6)
@@ -1760,8 +1760,10 @@ I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
 I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
 I (./UserCode/Modlues/Device/Inc/DJI.h)(0x6AF6C367)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
-F (.\UserCode\Apps\Src\Gimbal_Control.c)(0x6AFC7E52)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\gimbal_control.o --omf_browse stm32h723_car2\gimbal_control.crf --depend stm32h723_car2\gimbal_control.d)
-I (./UserCode/Apps/Inc/Gimbal_Control.h)(0x6AFC6D77)
+I (./UserCode/Modlues/Device/Inc/dm_motor.h)(0x6B02E4D7)
+I (./UserCode/Apps/Inc/dm_control.h)(0x6B02E71A)
+F (.\UserCode\Apps\Src\Gimbal_Control.c)(0x6B008A9D)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\gimbal_control.o --omf_browse stm32h723_car2\gimbal_control.crf --depend stm32h723_car2\gimbal_control.d)
+I (./UserCode/Apps/Inc/Gimbal_Control.h)(0x6AFF2E61)
 I (./UserCode/Modlues/Algorithm/Inc/PID.h)(0x6AF6D183)
 I (../Core/Inc/main.h)(0x6AE73CD6)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6AE5B2C6)
@@ -1813,16 +1815,16 @@ I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
 I (./UserCode/Modlues/Device/Inc/IMU.h)(0x6AE1C865)
 I (./UserCode/BSP/Inc/BSP_UART.h)(0x6ADC756E)
 I (../Core/Inc/usart.h)(0x6AE5B9A5)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
-I (./UserCode/Task/Inc/Data_Task.h)(0x6AF9CEC2)
+I (./UserCode/Task/Inc/Data_Task.h)(0x6AFD4E84)
 I (./UserCode/Modlues/Device/Inc/vision_protocol.h)(0x6AFB321F)
 I (./UserCode/Apps/Inc/CanManage.h)(0x6AF88346)
 I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
 F (.\UserCode\Apps\Src\Shoot_Control.c)(0x6AFC35B5)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\shoot_control.o --omf_browse stm32h723_car2\shoot_control.crf --depend stm32h723_car2\shoot_control.d)
-I (./UserCode/Apps/Inc/Shoot_Control.h)(0x6AFC5E25)
+I (./UserCode/Apps/Inc/Shoot_Control.h)(0x6AFDB5AB)
 I (./UserCode/Modlues/Device/Inc/DJI.h)(0x6AF6C367)
 I (../Core/Inc/main.h)(0x6AE73CD6)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6AE5B2C6)
@@ -1873,17 +1875,71 @@ I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
 I (./UserCode/Modlues/Algorithm/Inc/PID.h)(0x6AF6D183)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (./UserCode/Apps/Inc/CanManage.h)(0x6AF88346)
-I (./UserCode/Task/Inc/Shoot_Task.h)(0x6AFB35C7)
-I (./UserCode/Task/Inc/Data_Task.h)(0x6AF9CEC2)
+I (./UserCode/Task/Inc/Shoot_Task.h)(0x6B001D9F)
+I (./UserCode/Task/Inc/Data_Task.h)(0x6AFD4E84)
 I (./UserCode/Modlues/Device/Inc/vision_protocol.h)(0x6AFB321F)
 I (D:\Keil5New\ARM\ARMCC\include\stdlib.h)(0x588B8344)
 I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
 F (.\UserCode\Apps\Inc\CanManage.h)(0x6AF88346)()
-F (.\UserCode\Apps\Inc\Gimbal_Control.h)(0x6AFC6D77)()
-F (.\UserCode\Apps\Inc\Shoot_Control.h)(0x6AFC5E25)()
+F (.\UserCode\Apps\Inc\Gimbal_Control.h)(0x6AFF2E61)()
+F (.\UserCode\Apps\Inc\Shoot_Control.h)(0x6AFDB5AB)()
+F (.\UserCode\Apps\Src\dm_control.c)(0x6B03FD8C)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\dm_control.o --omf_browse stm32h723_car2\dm_control.crf --depend stm32h723_car2\dm_control.d)
+I (./UserCode/Apps/Inc/dm_control.h)(0x6B02E71A)
+I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
+I (../Core/Inc/main.h)(0x6AE73CD6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6AE5B2C6)
+I (../Core/Inc/stm32h7xx_hal_conf.h)(0x6AE5B2FA)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h)(0x6AE5B2C6)
+I (../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h)(0x6AE5B2C5)
+I (../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h)(0x6AE5B2C5)
+I (../Drivers/CMSIS/Include/core_cm7.h)(0x6AE5B2C4)
+I (D:\Keil5New\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Include/cachel1_armv7.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h)(0x6AE5B2C5)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6AE5B2C6)
+I (D:\Keil5New\ARM\ARMCC\include\stddef.h)(0x588B8344)
+I (D:\Keil5New\ARM\ARMCC\include\math.h)(0x588B8344)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_mdma.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_exti.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h)(0x6AE5B2C6)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/freertos.h)(0x6AE5B2EF)
+I (../Core/Inc/FreeRTOSConfig.h)(0x6AE5B2F8)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF)
+I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
+I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
+I (./UserCode/Modlues/Device/Inc/dm_motor.h)(0x6B02E4D7)
+I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/task.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/list.h)(0x6AE5B2EF)
 F (.\UserCode\test\motor\motor_test.c)(0x6AF99A5E)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\motor_test.o --omf_browse stm32h723_car2\motor_test.crf --depend stm32h723_car2\motor_test.d)
 I (UserCode\test\motor\motor_test.h)(0x6AEC610A)
 I (./UserCode/Modlues/Device/Inc/DJI.h)(0x6AF6C367)
@@ -1987,7 +2043,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF
 I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
 I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6AE5B2C4)
@@ -2040,7 +2096,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
 F (.\UserCode\Modlues\Device\Src\Remote.c)(0x6AE63B88)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\remote.o --omf_browse stm32h723_car2\remote.crf --depend stm32h723_car2\remote.d)
@@ -2093,7 +2149,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(
 I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x6AE5B2EF)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (./UserCode/Modlues/Device/Inc/IMU.h)(0x6AE1C865)
 I (./UserCode/BSP/Inc/BSP_Time.h)(0x6AE63B88)
 I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
@@ -2147,7 +2203,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
 I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (./UserCode/BSP/Inc/BSP_Time.h)(0x6AE63B88)
 I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
@@ -2162,9 +2218,66 @@ I (D:\Keil5New\ARM\ARMCC\include\stdint.h)(0x588B8344)
 I (D:\Keil5New\ARM\ARMCC\include\float.h)(0x588B8344)
 I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
 F (.\UserCode\Modlues\Device\Inc\vision_protocol.h)(0x6AFB321F)()
-F (.\UserCode\Task\Src\Gimbal_Task.c)(0x6AFC7C89)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\gimbal_task.o --omf_browse stm32h723_car2\gimbal_task.crf --depend stm32h723_car2\gimbal_task.d)
-I (./UserCode/Task/Inc/Gimbal_Task.h)(0x6AFC735D)
-I (./UserCode/Task/Inc/Task_Config.h)(0x6AFC734C)
+F (.\UserCode\Modlues\Algorithm\Src\gimbal_trajectory.c)(0x6B01ABD1)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\gimbal_trajectory.o --omf_browse stm32h723_car2\gimbal_trajectory.crf --depend stm32h723_car2\gimbal_trajectory.d)
+I (./UserCode/Modlues/Algorithm/Inc/gimbal_trajectory.h)(0x6B01CEC3)
+I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
+I (../Core/Inc/main.h)(0x6AE73CD6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6AE5B2C6)
+I (../Core/Inc/stm32h7xx_hal_conf.h)(0x6AE5B2FA)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h)(0x6AE5B2C6)
+I (../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h)(0x6AE5B2C5)
+I (../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h)(0x6AE5B2C5)
+I (../Drivers/CMSIS/Include/core_cm7.h)(0x6AE5B2C4)
+I (D:\Keil5New\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Include/cachel1_armv7.h)(0x6AE5B2C4)
+I (../Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h)(0x6AE5B2C5)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6AE5B2C6)
+I (D:\Keil5New\ARM\ARMCC\include\stddef.h)(0x588B8344)
+I (D:\Keil5New\ARM\ARMCC\include\math.h)(0x588B8344)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_mdma.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_exti.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_flash_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim_ex.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h)(0x6AE5B2C6)
+I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h)(0x6AE5B2C6)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/freertos.h)(0x6AE5B2EF)
+I (../Core/Inc/FreeRTOSConfig.h)(0x6AE5B2F8)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x6AE5B2EF)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF)
+F (.\UserCode\Modlues\Algorithm\Inc\gimbal_trajectory.h)(0x6B01CEC3)()
+F (.\UserCode\Modlues\Device\Src\dm_motor.c)(0x6B02E5CE)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\dm_motor.o --omf_browse stm32h723_car2\dm_motor.crf --depend stm32h723_car2\dm_motor.d)
+I (./UserCode/Modlues/Device/Inc/dm_motor.h)(0x6B02E4D7)
+I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
+I (D:\Keil5New\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (D:\Keil5New\ARM\ARMCC\include\float.h)(0x588B8344)
+I (D:\Keil5New\ARM\ARMCC\include\math.h)(0x588B8344)
+I (D:\Keil5New\ARM\ARMCC\include\stddef.h)(0x588B8344)
+I (D:\Keil5New\ARM\ARMCC\include\string.h)(0x588B8344)
+F (.\UserCode\Task\Src\Gimbal_Task.c)(0x6B02D9A5)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\gimbal_task.o --omf_browse stm32h723_car2\gimbal_task.crf --depend stm32h723_car2\gimbal_task.d)
+I (./UserCode/Task/Inc/Gimbal_Task.h)(0x6B01ABCB)
+I (./UserCode/Task/Inc/Task_Config.h)(0x6B02DEAB)
 I (./UserCode/Task/Inc/test_task.h)(0x6AE75144)
 I (./UserCode/test/motor/motor_test.h)(0x6AEC610A)
 I (./UserCode/Modlues/Device/Inc/DJI.h)(0x6AF6C367)
@@ -2216,20 +2329,21 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF
 I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
-I (./UserCode/Task/Inc/shoot_task.h)(0x6AFB35C7)
-I (./UserCode/Apps/Inc/shoot_control.h)(0x6AFC5E25)
+I (./UserCode/Task/Inc/shoot_task.h)(0x6B001D9F)
+I (./UserCode/Apps/Inc/shoot_control.h)(0x6AFDB5AB)
 I (./UserCode/Modlues/Algorithm/Inc/PID.h)(0x6AF6D183)
-I (./UserCode/Task/Inc/data_task.h)(0x6AF9CEC2)
+I (./UserCode/Task/Inc/data_task.h)(0x6AFD4E84)
 I (./UserCode/Modlues/Device/Inc/vision_protocol.h)(0x6AFB321F)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (./UserCode/Modlues/Device/Inc/IMU.h)(0x6AE1C865)
 I (./UserCode/BSP/Inc/BSP_UART.h)(0x6ADC756E)
 I (../Core/Inc/usart.h)(0x6AE5B9A5)
 I (./UserCode/BSP/Inc/BSP_Time.h)(0x6AE63B88)
-I (./UserCode/BSP/Inc/BSP_Math.h)(0x6AFC3DE3)
-I (./UserCode/Apps/Inc/Gimbal_Control.h)(0x6AFC6D77)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
+I (./UserCode/Apps/Inc/Gimbal_Control.h)(0x6AFF2E61)
+I (./UserCode/Modlues/Algorithm/Inc/gimbal_trajectory.h)(0x6B01CEC3)
 I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6AE5B2C4)
-F (.\UserCode\Task\Src\Shoot_Task.c)(0x6AFC35DF)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\shoot_task.o --omf_browse stm32h723_car2\shoot_task.crf --depend stm32h723_car2\shoot_task.d)
+F (.\UserCode\Task\Src\Shoot_Task.c)(0x6AFDC0B5)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\shoot_task.o --omf_browse stm32h723_car2\shoot_task.crf --depend stm32h723_car2\shoot_task.d)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/main.h)(0x6AE73CD6)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6AE5B2C6)
@@ -2280,14 +2394,14 @@ I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
 I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
 I (./UserCode/BSP/Inc/BSP_UART.h)(0x6ADC756E)
 I (../Core/Inc/usart.h)(0x6AE5B9A5)
-I (./UserCode/Task/Inc/Shoot_Task.h)(0x6AFB35C7)
-I (./UserCode/Apps/Inc/shoot_control.h)(0x6AFC5E25)
+I (./UserCode/Task/Inc/Shoot_Task.h)(0x6B001D9F)
+I (./UserCode/Apps/Inc/shoot_control.h)(0x6AFDB5AB)
 I (./UserCode/Modlues/Device/Inc/DJI.h)(0x6AF6C367)
 I (./UserCode/Modlues/Algorithm/Inc/PID.h)(0x6AF6D183)
 I (./UserCode/BSP/Inc/BSP_Time.h)(0x6AE63B88)
 I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6AE5B2C4)
-F (.\UserCode\Task\Src\Data_Task.c)(0x6AFB08D6)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\data_task.o --omf_browse stm32h723_car2\data_task.crf --depend stm32h723_car2\data_task.d)
-I (./UserCode/Task/Inc/Data_Task.h)(0x6AF9CEC2)
+F (.\UserCode\Task\Src\Data_Task.c)(0x6B001ACF)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\data_task.o --omf_browse stm32h723_car2\data_task.crf --depend stm32h723_car2\data_task.d)
+I (./UserCode/Task/Inc/Data_Task.h)(0x6AFD4E84)
 I (../Core/Inc/main.h)(0x6AE73CD6)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6AE5B2C6)
 I (../Core/Inc/stm32h7xx_hal_conf.h)(0x6AE5B2FA)
@@ -2337,21 +2451,23 @@ I (./UserCode/Modlues/Device/Inc/vision_protocol.h)(0x6AFB321F)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (./UserCode/BSP/Inc/BSP_UART.h)(0x6ADC756E)
 I (../Core/Inc/usart.h)(0x6AE5B9A5)
-I (./UserCode/Task/Inc/task_config.h)(0x6AFC734C)
+I (./UserCode/Task/Inc/task_config.h)(0x6B02DEAB)
 I (./UserCode/Task/Inc/test_task.h)(0x6AE75144)
 I (./UserCode/test/motor/motor_test.h)(0x6AEC610A)
 I (./UserCode/Modlues/Device/Inc/DJI.h)(0x6AF6C367)
 I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
-I (./UserCode/Task/Inc/shoot_task.h)(0x6AFB35C7)
-I (./UserCode/Apps/Inc/shoot_control.h)(0x6AFC5E25)
+I (./UserCode/Task/Inc/shoot_task.h)(0x6B001D9F)
+I (./UserCode/Apps/Inc/shoot_control.h)(0x6AFDB5AB)
 I (./UserCode/Modlues/Algorithm/Inc/PID.h)(0x6AF6D183)
 I (./UserCode/Modlues/Device/Inc/IMU.h)(0x6AE1C865)
 I (./UserCode/BSP/Inc/BSP_Time.h)(0x6AE63B88)
+I (./UserCode/Apps/Inc/Gimbal_control.h)(0x6AFF2E61)
+I (./UserCode/BSP/Inc/BSP_Math.h)(0x6B0089BC)
 I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6AE5B2C4)
 F (.\UserCode\Task\Src\Task_Config.c)(0x6AE9E58A)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\task_config.o --omf_browse stm32h723_car2\task_config.crf --depend stm32h723_car2\task_config.d)
-I (./UserCode/Task/Inc/Task_Config.h)(0x6AFC734C)
+I (./UserCode/Task/Inc/Task_Config.h)(0x6B02DEAB)
 I (./UserCode/Task/Inc/test_task.h)(0x6AE75144)
 I (./UserCode/test/motor/motor_test.h)(0x6AEC610A)
 I (./UserCode/Modlues/Device/Inc/DJI.h)(0x6AF6C367)
@@ -2403,16 +2519,16 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6AE5B2EF
 I (./UserCode/BSP/Inc/BSP_CAN_Config.h)(0x6AE9C764)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/fdcan.h)(0x6AE5B9A5)
-I (./UserCode/Task/Inc/shoot_task.h)(0x6AFB35C7)
-I (./UserCode/Apps/Inc/shoot_control.h)(0x6AFC5E25)
+I (./UserCode/Task/Inc/shoot_task.h)(0x6B001D9F)
+I (./UserCode/Apps/Inc/shoot_control.h)(0x6AFDB5AB)
 I (./UserCode/Modlues/Algorithm/Inc/PID.h)(0x6AF6D183)
-I (./UserCode/Task/Inc/data_task.h)(0x6AF9CEC2)
+I (./UserCode/Task/Inc/data_task.h)(0x6AFD4E84)
 I (./UserCode/Modlues/Device/Inc/vision_protocol.h)(0x6AFB321F)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h)(0x6AE5B2EF)
 I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6AE5B2C4)
-I (./UserCode/Task/Inc/gimbal_task.h)(0x6AFC735D)
-F (.\UserCode\Task\Src\Test_Task.c)(0x6AEC8DF4)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\test_task.o --omf_browse stm32h723_car2\test_task.crf --depend stm32h723_car2\test_task.d)
+I (./UserCode/Task/Inc/gimbal_task.h)(0x6B01ABCB)
+F (.\UserCode\Task\Src\Test_Task.c)(0x6B03FFFC)(--c99 --gnu -c --cpu Cortex-M7.fp.dp -g -O0 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/RTOS2/Include -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ./UserCode/Apps/Inc -I ./UserCode/BSP/Inc -I ./UserCode/Modlues/Device/Inc -I ./UserCode/Modlues/Algorithm/Inc -I ./UserCode/Task/Inc -I ./UserCode/test/motor-I.\RTE\_stm32h723_car2-ID:\Keil5Newl\Arm\Packs\ARM\CMSIS\6.4.0\CMSIS\Core\Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H723xx-o stm32h723_car2\test_task.o --omf_browse stm32h723_car2\test_task.crf --depend stm32h723_car2\test_task.d)
 I (./UserCode/BSP/Inc/BSP_CAN.h)(0x6AE5A937)
 I (../Core/Inc/main.h)(0x6AE73CD6)
 I (../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h)(0x6AE5B2C6)
@@ -2468,9 +2584,11 @@ I (./UserCode/Modlues/Device/Inc/DJI.h)(0x6AF6C367)
 I (D:\Keil5New\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (./UserCode/test/motor/motor_test.h)(0x6AEC610A)
 I (./UserCode/BSP/Inc/BSP_Time.h)(0x6AE63B88)
+I (./UserCode/Apps/Inc/dm_control.h)(0x6B02E71A)
+I (./UserCode/Modlues/Device/Inc/dm_motor.h)(0x6B02E4D7)
 I (../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h)(0x6AE5B2C4)
-F (.\UserCode\Task\Inc\Task_Config.h)(0x6AFC734C)()
-F (.\UserCode\Task\Inc\Data_Task.h)(0x6AF9CEC2)()
-F (.\UserCode\Task\Inc\Gimbal_Task.h)(0x6AFC735D)()
-F (.\UserCode\Task\Inc\Shoot_Task.h)(0x6AFB35C7)()
+F (.\UserCode\Task\Inc\Task_Config.h)(0x6B02DEAB)()
+F (.\UserCode\Task\Inc\Data_Task.h)(0x6AFD4E84)()
+F (.\UserCode\Task\Inc\Gimbal_Task.h)(0x6B01ABCB)()
+F (.\UserCode\Task\Inc\Shoot_Task.h)(0x6B001D9F)()
 F (.\UserCode\Task\Inc\Test_Task.h)(0x6AE75144)()

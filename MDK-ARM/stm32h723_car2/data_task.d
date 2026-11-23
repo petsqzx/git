@@ -62,4 +62,6 @@ stm32h723_car2\data_task.o: ./UserCode/Apps/Inc/shoot_control.h
 stm32h723_car2\data_task.o: ./UserCode/Modlues/Algorithm/Inc/PID.h
 stm32h723_car2\data_task.o: ./UserCode/Modlues/Device/Inc/IMU.h
 stm32h723_car2\data_task.o: ./UserCode/BSP/Inc/BSP_Time.h
+stm32h723_car2\data_task.o: ./UserCode/Apps/Inc/Gimbal_control.h
+stm32h723_car2\data_task.o: ./UserCode/BSP/Inc/BSP_Math.h
 stm32h723_car2\data_task.o: ../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h
