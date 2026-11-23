@@ -48,15 +48,16 @@ stm32h723_car2\gimbal_control.o: ../Middlewares/Third_Party/FreeRTOS/Source/incl
 stm32h723_car2\gimbal_control.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
 stm32h723_car2\gimbal_control.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Device/Inc/DJI.h
+stm32h723_car2\gimbal_control.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdbool.h
 stm32h723_car2\gimbal_control.o: ./UserCode/BSP/Inc/BSP_CAN_Config.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Device/Inc/IMU.h
 stm32h723_car2\gimbal_control.o: ./UserCode/BSP/Inc/BSP_UART.h
 stm32h723_car2\gimbal_control.o: ../Core/Inc/usart.h
 stm32h723_car2\gimbal_control.o: ./UserCode/BSP/Inc/BSP_Math.h
-stm32h723_car2\gimbal_control.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdbool.h
 stm32h723_car2\gimbal_control.o: ./UserCode/BSP/Inc/BSP_CAN.h
 stm32h723_car2\gimbal_control.o: ../Core/Inc/fdcan.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Task/Inc/Data_Task.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Device/Inc/vision_protocol.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Apps/Inc/CanManage.h
+stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Device/Inc/dm.h
 stm32h723_car2\gimbal_control.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\string.h

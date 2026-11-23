@@ -59,8 +59,8 @@ uint8_t Gimbal_TaskCreate(void)
 void Gimbal_Task(void *argument)
 {
     (void)argument;
-    DM_Motor_Init();
-    DM_Motor_Enable();
+
+
 #if GIMBAL_DEBUG
    // uint32_t last_wake_time = osKernelGetTickCount();
 #endif

@@ -1,6 +1,7 @@
 #ifndef DJ_MOTOR_H
 #define DJ_MOTOR_H
 #include "main.h"
+#include <stdbool.h>
 
 #include "BSP_CAN_Config.h"
 
@@ -8,6 +9,7 @@
 #define DJI_CAN1_ENABLED BSP_CAN1_ENABLED
 #define DJI_CAN2_ENABLED BSP_CAN2_ENABLED
 #define DJI_CAN3_ENABLED BSP_CAN3_ENABLED
+#define DJI_OFFLINE_MS 200U
 // 电机最大电流
 #define M2006_MAX_I 10000
 #define M3508_MAX_I 16384
@@ -41,6 +43,9 @@ typedef struct
 	float angle_single; // 单圈角度(0~360)
 	float angle_multi;	// 多圈角度(0~360)
 
+    uint32_t last_rx_ms;
+    bool received;
+    bool online;
 } DJI_FeedBack;
 typedef struct
 {
@@ -55,9 +60,6 @@ typedef struct
 	DJI_FeedBack feedback;
 	// 在线与时间
 	uint8_t online;
-	float time;
-	float time_last;
-	float dt;
 
 	/* ==========添加内容========== */
 	// 观测器
@@ -82,12 +84,14 @@ typedef struct
 
 typedef struct
 {
-	void (*DJI_Init)(DJI_Motor *motor, FDCAN_HandleTypeDef *hfdcan, DJI_MotorType type, uint8_t motorID);
+    bool (*DJI_Init)(DJI_Motor *motor, FDCAN_HandleTypeDef *hfdcan, DJI_MotorType type, uint8_t motor_id);
 	void (*DJI_Rx)(DJI_Motor *motor, uint16_t rx_id, uint8_t *rxdata);
 	void (*DJI_Fill)(DJI_Motor *motor, float data);
-	void (*DJI_Tx)(FDCAN_HandleTypeDef *hfdcan, uint16_t identifier);
+    HAL_StatusTypeDef (*DJI_Tx)(FDCAN_HandleTypeDef *hfdcan, uint16_t identifier);
 	void (*DJI_Check)(DJI_Motor *motor);
 } DJI_Fun_t;
 extern DJI_Fun_t DJI_Fun;
+/** @brief 在任务中读取一致的反馈快照，并计算在线状态。 */
+bool DJI_GetFeedback(const DJI_Motor *motor, DJI_FeedBack *feedback);
 #endif
 

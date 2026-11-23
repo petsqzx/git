@@ -46,4 +46,12 @@ void FDCAN_Tx(FDCAN_HandleTypeDef *hfdcan, uint32_t ID, uint8_t *TxData, uint32_
 void FDCAN_ETx(FDCAN_HandleTypeDef *hfdcan, uint32_t ID, uint8_t *TxData, uint32_t length);
 void FDCAN_FD_Tx(FDCAN_HandleTypeDef *hfdcan, uint32_t ID, uint8_t *TxData, uint32_t length);
 
+/**
+ * @brief 提交经典 CAN 标准数据帧，长度 0~8 字节。
+ * @return HAL_OK 表示入队成功，HAL_BUSY 表示队列满，其余为错误。
+ * @note 同一总线发送由单一任务负责，或由调用方串行化；不等待总线发送完成。
+ */
+HAL_StatusTypeDef BSP_CAN_SendStd(FDCAN_HandleTypeDef *hfdcan,
+                                 uint16_t can_id, const uint8_t *data, uint8_t len);
+
 #endif

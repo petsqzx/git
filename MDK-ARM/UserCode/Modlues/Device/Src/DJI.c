@@ -6,12 +6,14 @@
 // 提供文件
 #include "string.h"
 #include "cmsis_os2.h"
+#include "FreeRTOS.h"
+#include "task.h"
 
 // 函数声明
-void DJI_Init(DJI_Motor *motor, FDCAN_HandleTypeDef *hfdcan, DJI_MotorType type, uint8_t motorID);
+bool DJI_Init(DJI_Motor *motor, FDCAN_HandleTypeDef *hfdcan, DJI_MotorType type, uint8_t motor_id);
 void DJI_Rx(DJI_Motor *motor, uint16_t rx_id, uint8_t *rxdata);
 void DJI_Fill(DJI_Motor *motor, float data);
-void DJI_Tx(FDCAN_HandleTypeDef *hfdcan, uint16_t identifier);
+HAL_StatusTypeDef DJI_Tx(FDCAN_HandleTypeDef *hfdcan, uint16_t identifier);
 void DJI_Check(DJI_Motor *motor);
 
 static DJI_TxData DJI_Data[3] = {
@@ -117,7 +119,7 @@ void DJI_ObserverUpdate(DJI_Motor *motor, float q_meas, float dt)
 		filters[slot].motor = motor;
 	}
 	float (*P)[3] = filters[slot].P;
-	if (motor->time_last == 0.0f || !isfinite(dt) || dt > 0.05f)
+	if (!motor->feedback.received || !isfinite(dt) || dt > 0.05f)
 	{
 		motor->observer.q_est = q_meas;
 		motor->observer.dq_est = 0.0f;
@@ -253,26 +255,17 @@ static uint16_t DJI_Identifier_Cal(DJI_MotorType type, uint8_t MotorID)
  * @param Type 电机类型
  * @param MotorID 电机ID(1~8)
  */
-void DJI_Init(DJI_Motor *motor, FDCAN_HandleTypeDef *hfdcan, DJI_MotorType type, uint8_t motorID)
+bool DJI_Init(DJI_Motor *motor, FDCAN_HandleTypeDef *hfdcan, DJI_MotorType type, uint8_t motor_id)
 {
-	// 清空参数
-	memset(motor, 0, sizeof(DJI_Motor));
-	// ID安全检查
-	if (type == M2006 || type == M3508)
-		if (motorID < 1 || motorID > 8)
-			return;
-	if (type == GM6020)
-		if (motorID < 1 || motorID > 7)
-			return;
+    uint16_t identifier = DJI_Identifier_Cal(type, motor_id);
+    if (motor == NULL || hfdcan == NULL || identifier == 0U) return false;
+    memset(motor, 0, sizeof(*motor));
 	// 初始化参数
 	motor->type = type;
-	motor->motor_id = motorID;
+	motor->motor_id = motor_id;
 	motor->hfdcan = hfdcan;
-	motor->identifier = DJI_Identifier_Cal(type, motorID);
-	motor->can_id = DJI_CanID_Cal(type, motorID);
-	motor->time = 0.0f;
-	motor->time_last = 0.0f;
-	motor->dt = 0.0f;
+	motor->identifier = identifier;
+	motor->can_id = DJI_CanID_Cal(type, motor_id);
 
 	// observer init
 	// float wn = 155.5;
@@ -283,6 +276,7 @@ void DJI_Init(DJI_Motor *motor, FDCAN_HandleTypeDef *hfdcan, DJI_MotorType type,
 	motor->observer.q_est = 0.0f;
 	motor->observer.dq_est = 0.0f;
 	motor->observer.ddq_est = 0.0f;
+    return true;
 }
 
 /**
@@ -311,7 +305,8 @@ void DJI_Fill(DJI_Motor *motor, float data)
 	float tx_data = data;
 
 	// 离线保护
-	if (motor->online == 0)
+    DJI_FeedBack feedback;
+    if (!DJI_GetFeedback(motor, &feedback) || !feedback.online)
 		tx_data = 0.0f;
 
 #if (DJI_CAN1_ENABLED == 1)
@@ -366,7 +361,7 @@ void DJI_Fill(DJI_Motor *motor, float data)
  * @param hfdcan CAN句柄
  * @param identifier 标识符
  */
-void DJI_Tx(FDCAN_HandleTypeDef *hfdcan, uint16_t identifier)
+HAL_StatusTypeDef DJI_Tx(FDCAN_HandleTypeDef *hfdcan, uint16_t identifier)
 {
 	int8_t can_index = -1;
 #if (DJI_CAN1_ENABLED == 1)
@@ -382,7 +377,7 @@ void DJI_Tx(FDCAN_HandleTypeDef *hfdcan, uint16_t identifier)
 		can_index = 2;
 #endif
 	if (can_index < 0)
-		return;
+		return HAL_ERROR;
 	uint8_t data_index = 0;
 	if (identifier == DJI_Id_0X200)
 		data_index = 0;
@@ -395,9 +390,9 @@ void DJI_Tx(FDCAN_HandleTypeDef *hfdcan, uint16_t identifier)
 	else if (identifier == DJI_Id_0X2FE)
 		data_index = 4;
 	else
-		return;
+		return HAL_ERROR;
 
-	FDCAN_Tx(hfdcan, identifier, DJI_Data[can_index].data[data_index], 8);
+    return BSP_CAN_SendStd(hfdcan, identifier, DJI_Data[can_index].data[data_index], 8U);
 }
 
 /**
@@ -425,11 +420,11 @@ void DJI_Rx(DJI_Motor *motor, uint16_t rx_id, uint8_t *rxdata)
 		motor->feedback.angle_multi = (float)(motor->feedback.laps * 360.0f + motor->feedback.angle_single); // 多圈角度(0~360)
 		motor->feedback.angle_last = motor->feedback.angle;
 
-		motor->time_last = motor->time;
-		motor->time = HAL_GetTick();
-		DJI_ObserverUpdate(motor, motor->feedback.angle_multi * DEG2RAD , (motor->time - motor->time_last)*0.001f);
-
-		motor->online = 1;
+        uint32_t now_ms = HAL_GetTick();
+        uint32_t elapsed_ms = now_ms - motor->feedback.last_rx_ms;
+        DJI_ObserverUpdate(motor, motor->feedback.angle_multi * DEG2RAD, (float)elapsed_ms * 0.001f);
+        motor->feedback.last_rx_ms = now_ms;
+        motor->feedback.received = true;
 	}
 }
 
@@ -439,9 +434,18 @@ void DJI_Rx(DJI_Motor *motor, uint16_t rx_id, uint8_t *rxdata)
  */
 void DJI_Check(DJI_Motor *motor)
 {
-	uint32_t now = HAL_GetTick();
-	if (now - motor->time  > 200)
-		motor->online = 0;
-	else
-		motor->online = 1;
+    DJI_FeedBack feedback;
+    if (motor != NULL) motor->online = DJI_GetFeedback(motor, &feedback) && feedback.online;
+}
+
+/** @brief 在任务临界区内复制反馈，首帧前及超时后均判为离线。 */
+bool DJI_GetFeedback(const DJI_Motor *motor, DJI_FeedBack *feedback)
+{
+    if (motor == NULL || motor->hfdcan == NULL || feedback == NULL) return false;
+    taskENTER_CRITICAL();
+    *feedback = motor->feedback;
+    feedback->online = feedback->received &&
+        (uint32_t)(HAL_GetTick() - feedback->last_rx_ms) < DJI_OFFLINE_MS;
+    taskEXIT_CRITICAL();
+    return true;
 }

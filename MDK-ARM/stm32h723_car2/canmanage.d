@@ -51,5 +51,4 @@ stm32h723_car2\canmanage.o: ../Core/Inc/fdcan.h
 stm32h723_car2\canmanage.o: ./UserCode/BSP/Inc/BSP_CAN_Config.h
 stm32h723_car2\canmanage.o: ./UserCode/Modlues/Device/Inc/DJI.h
 stm32h723_car2\canmanage.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdbool.h
-stm32h723_car2\canmanage.o: ./UserCode/Modlues/Device/Inc/dm_motor.h
-stm32h723_car2\canmanage.o: ./UserCode/Apps/Inc/dm_control.h
+stm32h723_car2\canmanage.o: ./UserCode/Modlues/Device/Inc/dm.h

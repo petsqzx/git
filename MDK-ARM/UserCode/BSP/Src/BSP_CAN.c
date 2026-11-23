@@ -378,3 +378,30 @@ void HAL_FDCAN_ErrorStatusCallback(FDCAN_HandleTypeDef *hfdcan, uint32_t ErrorSt
 
 
 
+
+/** @brief 校验参数并提交标准数据帧，保留旧 FDCAN_Tx 接口供 DJI 使用。 */
+HAL_StatusTypeDef BSP_CAN_SendStd(FDCAN_HandleTypeDef *hfdcan,
+                                 uint16_t can_id, const uint8_t *data, uint8_t len)
+{
+    FDCAN_TxHeaderTypeDef header = {0};
+    uint8_t payload[8] = {0};
+    static const uint32_t dlc[9] = {
+        FDCAN_DLC_BYTES_0, FDCAN_DLC_BYTES_1, FDCAN_DLC_BYTES_2,
+        FDCAN_DLC_BYTES_3, FDCAN_DLC_BYTES_4, FDCAN_DLC_BYTES_5,
+        FDCAN_DLC_BYTES_6, FDCAN_DLC_BYTES_7, FDCAN_DLC_BYTES_8
+    };
+    if (hfdcan == NULL || can_id > 0x7FFU || len > 8U ||
+        (len > 0U && data == NULL)) return HAL_ERROR;
+    if (hfdcan->State != HAL_FDCAN_STATE_BUSY) return HAL_ERROR;
+    if (HAL_FDCAN_GetTxFifoFreeLevel(hfdcan) == 0U) return HAL_BUSY;
+    for (uint8_t index = 0U; index < len; index++) payload[index] = data[index];
+    header.Identifier = can_id;
+    header.IdType = FDCAN_STANDARD_ID;
+    header.TxFrameType = FDCAN_DATA_FRAME;
+    header.DataLength = dlc[len];
+    header.ErrorStateIndicator = FDCAN_ESI_ACTIVE;
+    header.BitRateSwitch = FDCAN_BRS_OFF;
+    header.FDFormat = FDCAN_CLASSIC_CAN;
+    header.TxEventFifoControl = FDCAN_NO_TX_EVENTS;
+    return HAL_FDCAN_AddMessageToTxFifoQ(hfdcan, &header, payload);
+}

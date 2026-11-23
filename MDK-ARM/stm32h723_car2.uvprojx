@@ -750,11 +750,6 @@
               <FileType>5</FileType>
               <FilePath>.\UserCode\Apps\Inc\Shoot_Control.h</FilePath>
             </File>
-            <File>
-              <FileName>dm_control.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\UserCode\Apps\Src\dm_control.c</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -765,6 +760,11 @@
               <FileType>1</FileType>
               <FilePath>.\UserCode\test\motor\motor_test.c</FilePath>
             </File>
+            <File>
+              <FileName>motor_test.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\UserCode\test\motor\motor_test.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -774,6 +774,11 @@
               <FileName>DJI.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\UserCode\Modlues\Device\Src\DJI.c</FilePath>
+            </File>
+            <File>
+              <FileName>dm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\UserCode\Modlues\Device\Src\dm.c</FilePath>
             </File>
             <File>
               <FileName>IMU.c</FileName>
@@ -821,9 +826,9 @@
               <FilePath>.\UserCode\Modlues\Algorithm\Inc\gimbal_trajectory.h</FilePath>
             </File>
             <File>
-              <FileName>dm_motor.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\UserCode\Modlues\Device\Src\dm_motor.c</FilePath>
+              <FileName>dm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\UserCode\Modlues\Device\Inc\dm.h</FilePath>
             </File>
           </Files>
         </Group>

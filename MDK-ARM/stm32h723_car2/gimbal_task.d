@@ -50,15 +50,16 @@ stm32h723_car2\gimbal_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include
 stm32h723_car2\gimbal_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
 stm32h723_car2\gimbal_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
 stm32h723_car2\gimbal_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+stm32h723_car2\gimbal_task.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdbool.h
 stm32h723_car2\gimbal_task.o: ./UserCode/BSP/Inc/BSP_CAN_Config.h
 stm32h723_car2\gimbal_task.o: ./UserCode/BSP/Inc/BSP_CAN.h
 stm32h723_car2\gimbal_task.o: ../Core/Inc/fdcan.h
+stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Device/Inc/dm.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Task/Inc/shoot_task.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Apps/Inc/shoot_control.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Algorithm/Inc/PID.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Task/Inc/data_task.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Device/Inc/vision_protocol.h
-stm32h723_car2\gimbal_task.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdbool.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Device/Inc/IMU.h
 stm32h723_car2\gimbal_task.o: ./UserCode/BSP/Inc/BSP_UART.h
 stm32h723_car2\gimbal_task.o: ../Core/Inc/usart.h

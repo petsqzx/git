@@ -57,6 +57,7 @@ stm32h723_car2\data_task.o: ./UserCode/Modlues/Device/Inc/DJI.h
 stm32h723_car2\data_task.o: ./UserCode/BSP/Inc/BSP_CAN_Config.h
 stm32h723_car2\data_task.o: ./UserCode/BSP/Inc/BSP_CAN.h
 stm32h723_car2\data_task.o: ../Core/Inc/fdcan.h
+stm32h723_car2\data_task.o: ./UserCode/Modlues/Device/Inc/dm.h
 stm32h723_car2\data_task.o: ./UserCode/Task/Inc/shoot_task.h
 stm32h723_car2\data_task.o: ./UserCode/Apps/Inc/shoot_control.h
 stm32h723_car2\data_task.o: ./UserCode/Modlues/Algorithm/Inc/PID.h

@@ -3,6 +3,7 @@
 
 #include "BSP_CAN.h"
 #include "DJI.h"
+#include "dm.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -20,6 +21,7 @@ extern "C" {
 /* ======================== 数据结构 ======================== */
 
 #define CANMANAGE_MOTOR_MAX_COUNT 32U
+#define CANMANAGE_DM_MAX_COUNT 8U
 
 //各电机ID及发送标识符
 typedef enum
@@ -60,6 +62,13 @@ GM6020	          5, 6, 7	             0x2FF	                       0x209 ~ 0x20B
  * @return 注册成功返回 true，否则返回 false
  */
 bool CANMANAGE_RegisterMotor(DJI_Motor *motor);
+
+/**
+ * @brief 注册达妙实例，重复注册同一指针成功，总线内重复反馈 ID 返回 false。
+ * @note 初始化后、CAN 启动前注册；实例须长期有效，注册后配置不可修改。
+ *       CANMANAGE_Reset 也须在接收停止后调用，会同时清空 DJI 和达妙注册表。
+ */
+bool CANMANAGE_RegisterDM(DM_Motor_t *motor);
 
 /**
  * @brief 移除全部已注册的电机对象

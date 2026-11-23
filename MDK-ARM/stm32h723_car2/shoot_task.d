@@ -53,6 +53,7 @@ stm32h723_car2\shoot_task.o: ../Core/Inc/usart.h
 stm32h723_car2\shoot_task.o: ./UserCode/Task/Inc/Shoot_Task.h
 stm32h723_car2\shoot_task.o: ./UserCode/Apps/Inc/shoot_control.h
 stm32h723_car2\shoot_task.o: ./UserCode/Modlues/Device/Inc/DJI.h
+stm32h723_car2\shoot_task.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdbool.h
 stm32h723_car2\shoot_task.o: ./UserCode/Modlues/Algorithm/Inc/PID.h
 stm32h723_car2\shoot_task.o: ./UserCode/BSP/Inc/BSP_Time.h
 stm32h723_car2\shoot_task.o: ../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h
