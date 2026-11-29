@@ -4,6 +4,8 @@
 #include "DJI.h"
 #include "Data_Task.h"
 #include "CanManage.h"
+#include "Gimbal_Task.h"
+#include "gimbal_trajectory.h"
 #include <math.h>
 #include <string.h>
 
@@ -146,9 +148,14 @@ static void GIMBAL_UpdateCMD(GIMBAL_Control_t *gimbal)
     gimbal->cmd.mode = GIMBAL_MODE_NORMAL;
     gimbal->cmd.yaw_delta = 0.0f;                 //普通模式每周期yaw增量，单位deg；锁中模式忽略
     gimbal->cmd.pitch_delta = 0.0f;               //普通/锁中模式每周期pitch增量，单位deg
-    gimbal->cmd.yaw_target = -(vision_data.target_yaw_deg);                //自瞄模式yaw目标，单位deg
-    gimbal->cmd.pitch_target = -(vision_data.target_pitch_deg);              //自瞄模式pitch目标，单位deg
+    gimbal->cmd.yaw_target = -(vision_data.target_yaw_deg)*DEG2RAD;                //自瞄模式yaw目标，单位deg
+    gimbal->cmd.pitch_target = -(vision_data.target_pitch_deg)*DEG2RAD;              //自瞄模式pitch目标，单位deg
     gimbal->cmd.auto_aim = 1U;              //add_vision
+#if GIMBAL_DEBUG_SMOOTH
+
+			gimbal->cmd.pitch_target = GIMBAL_SmoothPitchSigmoid((float)gimbal->cmd.pitch_target);
+	//		gimbal->cmd.yaw_target = GIMBAL_SmoothPitchSigmoid((float)gimbal->cmd.yaw_target);
+#endif
 }
 
 /**
@@ -177,14 +184,14 @@ static void GIMBAL_EnterMode(GIMBAL_Control_t *gimbal, GIMBAL_Mode_t mode)
     if (mode == GIMBAL_MODE_MANUAL)
     {
 //        PID_Init(&gimbal->pid.pitch_position,                                    //add_vision
-//                 1000.0f, 800.0f, 25.0f, 4.0f, 10.0f, 25000.0f, 0.1f);
+//                 1000.0f, 800.0f, 25.0f, 4.0f, 10.0f, GM6020_MAX_I, 0.1f);
         gimbal->target.yaw = 0.0f;
         gimbal->target.pitch = 0.0f;
     }
     else if (mode == GIMBAL_MODE_NORMAL || mode == GIMBAL_MODE_AUTO_AIM)
     {
 //        PID_Init(&gimbal->pid.pitch_position,
-//                 400.0f, 500.0f, 5.0f, 3.0f, 10.0f, 25000.0f, 0.1f);
+//                 400.0f, 500.0f, 5.0f, 3.0f, 10.0f, GM6020_MAX_I, 0.1f);
         gimbal->target.yaw = gimbal->imu.yaw;
         gimbal->target.pitch = -gimbal->imu.pitch;
     }
@@ -211,11 +218,11 @@ static void GIMBAL_ControlNormal(GIMBAL_Control_t *gimbal)
 //        gimbal->target.pitch = gimbal->limit.pitch_max;
 
 
-    PID_Angle_E(&gimbal->pid.yaw_position, gimbal->target.yaw, -vision_data.feedback_yaw_deg);               //add_vision
-    PID_Angle_E(&gimbal->pid.pitch_position, gimbal->target.pitch, -vision_data.feedback_pitch_deg);
+    PID_Angle_E(&gimbal->pid.yaw_position, gimbal->target.yaw, -vision_data.feedback_yaw_deg * DEG2RAD);               //add_vision
+    PID_Angle_E(&gimbal->pid.pitch_position, gimbal->target.pitch, -vision_data.feedback_pitch_deg * DEG2RAD);
 
- //   float pitch_fdfor = GIMBAL_PitchFeedForwardCalculateDown(gimbal->axis.pitch);
-#if 1
+    float pitch_fdfor = GIMBAL_PitchFeedForwardCalculate(gimbal->axis.pitch);
+#if 0
 		float pitch_fdfor=0.0f;
 	  if(gimbal->motors.pitch.feedback.rpm > 0.0f)
 		{
@@ -223,15 +230,14 @@ static void GIMBAL_ControlNormal(GIMBAL_Control_t *gimbal)
 		}
 		else pitch_fdfor = GIMBAL_PitchFeedForwardCalculateUp(gimbal->axis.pitch);
 #endif
-   // gimbal->pid.pitch_position.PID_Out +=  pitch_fdfor;
     
-
-    PID_DOM_E(&gimbal->pid.yaw_speed,
+    gimbal->pid.pitch_position.PID_Out = gimbal->pid.pitch_position.PID_Out + pitch_fdfor;
+    PID_Base_E(&gimbal->pid.yaw_speed,
               GIMBAL_YAW_DIRECTION * gimbal->pid.yaw_position.PID_Out,
-              gimbal->motors.yaw.feedback.rpm);
-		PID_DOM_E(&gimbal->pid.pitch_speed,
-              GIMBAL_YAW_DIRECTION * gimbal->pid.pitch_position.PID_Out,
-              gimbal->motors.pitch.feedback.rpm);
+              gimbal->motors.yaw.observer.dq_est);
+//		PID_Base_E(&gimbal->pid.pitch_speed,
+//              GIMBAL_YAW_DIRECTION * gimbal->pid.pitch_position.PID_Out,
+//              gimbal->motors.yaw.observer.dq_est);
 		
 		gimbal->pid.pitch_speed.PID_Out = Clamp(
         gimbal->pid.pitch_speed.PID_Out,
@@ -239,8 +245,11 @@ static void GIMBAL_ControlNormal(GIMBAL_Control_t *gimbal)
         GIMBAL_ANGLE_MAX_OUTPUT
     );
 		
-    DJI_Fun.DJI_Fill(&gimbal->motors.yaw, gimbal->pid.yaw_speed.PID_Out);
-    DJI_Fun.DJI_Fill(&gimbal->motors.pitch, gimbal->pid.pitch_speed.PID_Out);
+		//gimbal->pid.pitch_position.PID_Out +=  pitch_fdfor;
+		
+    //DJI_Fun.DJI_Fill(&gimbal->motors.yaw, -gimbal->pid.yaw_speed.PID_Out);
+		DJI_Fun.DJI_Fill(&gimbal->motors.yaw, gimbal->pid.yaw_speed.PID_Out);
+    DJI_Fun.DJI_Fill(&gimbal->motors.pitch, gimbal->pid.pitch_position.PID_Out);
 }
 
 /**
@@ -341,20 +350,29 @@ void GIMBAL_Init(GIMBAL_Control_t *gimbal)
     gimbal->last_mode = GIMBAL_MODE_OFF;
 
     DJI_Fun.DJI_Init(&gimbal->motors.yaw, Shoot_Gimbal_Can, GM6020, Gimbal_DJI_Yaw);
+    gimbal->motors.yaw.identifier = Gimbal_DJI_Yaw_Identi; //yaw 使用电压指令
     DJI_Fun.DJI_Init(&gimbal->motors.pitch, Shoot_Gimbal_Can, GM6020, Gimbal_DJI_Pitch);
     CANMANAGE_RegisterMotor(&gimbal->motors.yaw);
     CANMANAGE_RegisterMotor(&gimbal->motors.pitch);
 
-//    PID_Init(&gimbal->pid.yaw_position, 50.0f, 0.0f, 0.0f, 3.0f, 10.0f, 1000.0f, 1.0f);
-//    PID_Init(&gimbal->pid.pitch_position, 1000.0f, 500.0f, 25.0f, 4.0f, 10.0f, GM6020_MAX_V, 0.1f);
-//    PID_Init(&gimbal->pid.yaw_speed, Kp_Speed_Loop, Ki_Speed_Loop, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 0.0f);
-//    PID_Init(&gimbal->pid.pitch_speed, 600.0f, 0.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 0.2f);
 	
-		PID_Init(&gimbal->pid.yaw_position, 10.0f, 10.0f, 0.2f, 3.0f, 10.0f, 2000.0f, 1.0f);
-    PID_Init(&gimbal->pid.pitch_position, 5.0f, 0.0f, 0.0f, 4.0f, 10.0f, GM6020_MAX_V, 0.1f);
-    PID_Init(&gimbal->pid.yaw_speed, 70.0f, 100.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 1.0f);
-    PID_Init(&gimbal->pid.pitch_speed, 850.0f, 10.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 1.0f);
-	//pitch_speed,kp850,ki10     pitch_position ,kp 5 
+//		PID_Init(&gimbal->pid.yaw_position, 20.0f, 0.0f, 0.0f, 3.0f, 10.0f, GM6020_MAX_V, 0.1f*DEG2RAD);
+//		PID_Init(&gimbal->pid.yaw_speed, Kp_Speed_Loop, Ki_Speed_Loop, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 0.5f*RPM2RADPS);
+////	  PID_Init(&gimbal->pid.yaw_speed, 1000.0f, 100.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 1.0f*RPM2RADPS);
+//    PID_Init(&gimbal->pid.pitch_position, 10.0f, 0.0f, 0.0f, 4.0f, 10.0f, GM6020_MAX_I, 0.1f*DEG2RAD);
+//		PID_Init(&gimbal->pid.pitch_speed, kp_speed_pitch, ki_speed_pitch, 0.0f, 3.0f, 200.0f, GM6020_MAX_I, 0.5f*RPM2RADPS);
+////    PID_Init(&gimbal->pid.pitch_speed, 700.0f, 10.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_I, 0.1f*RPM2RADPS);
+
+
+    PID_Init(&gimbal->pid.yaw_position, 15.0f, 0.0f, 0.2f, 1.0f, 10.0f, GM6020_MAX_V, 0.0f*DEG2RAD);
+    PID_Init(&gimbal->pid.yaw_speed, 4000.0f, 500.f, 0.0f, 1.0f, 200.0f, GM6020_MAX_V, 0.5f*RPM2RADPS);
+    PID_Init(&gimbal->pid.pitch_position, 60000.0f, 500.0f, 2000.0f, 1.0f, 10.0f, GM6020_MAX_I, 0.1f*DEG2RAD);
+    PID_Init(&gimbal->pid.pitch_speed, 4000.0f, 8000.0f, 0.0f, 1.0f, 200.0f, GM6020_MAX_I, 0.5f*RPM2RADPS);
+		
+//		PID_Init(&gimbal->pid.yaw_position, 10.0f, 0.0f, 0.1f, 3.0f, 10.0f, GM6020_MAX_V, 1.0f*DEG2RAD);
+//    PID_Init(&gimbal->pid.yaw_speed, 2000.0f, 500.f, 0.0f, 3.0f, 200.0f, GM6020_MAX_V, 0.5f*RPM2RADPS);
+//    PID_Init(&gimbal->pid.pitch_position, 10.0f, 0.0f, 0.1f, 4.0f, 10.0f, 2000.0f, 0.0f*DEG2RAD);
+//    PID_Init(&gimbal->pid.pitch_speed, 2000.0f, 1000.0f, 0.0f, 3.0f, 200.0f, GM6020_MAX_I, 0.5f*RPM2RADPS);
 
     gimbal->axis.yaw_center_ecd = GIMBAL_YAW_CENTER_ECD;
     gimbal->axis.pitch_center_ecd = GIMBAL_PITCH_CENTER_ECD;
@@ -404,9 +422,10 @@ float GIMBAL_PitchFeedForwardCalculate(float pitch)
 {
     //一阶傅里叶
 #if GIMBAL_FT_PITCH
-    float rad = pitch * DEG2RAD;
-    float output = GIMBAL_PITCH_Gfd_FT_a* sinf(rad) +
-                   GIMBAL_PITCH_Gfd_FT_b * cosf(rad) + GIMBAL_PITCH_Gfd_FT_c;
+	  float w = 0.0910f;
+    float rad = pitch ;
+    float output = -1461.0f* sinf(w*rad) +
+                   -700.8f * cosf(w*rad) + (-1031.0f);
     output = Clamp(output, -GIMBAL_PITCH_Gfd_FT_max, GIMBAL_PITCH_Gfd_FT_max);
 #endif    
     //一阶线性函数

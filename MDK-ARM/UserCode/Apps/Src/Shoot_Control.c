@@ -542,7 +542,8 @@ void SHOOT_CheckOnline(SHOOT_Control_t *shoot)
     // DJI_Fun.DJI_Check(&shoot->motors.flywheel_right2);
     DJI_Fun.DJI_Check(&shoot->motors.feeder);
 #if !SHOOT_DEBUG_ONLY_FEEDER
-    if (shoot->motors.flywheel_left.online == 0 || shoot->motors.flywheel_right.online == 0 || shoot->motors.feeder.online == 0)
+    //if (shoot->motors.flywheel_left.online == 0 || shoot->motors.flywheel_right.online == 0 || shoot->motors.feeder.online == 0)
+		if (shoot->motors.flywheel_left.online == 0 || shoot->motors.flywheel_right.online == 0 )
     {
         shoot->online = 0;
     }

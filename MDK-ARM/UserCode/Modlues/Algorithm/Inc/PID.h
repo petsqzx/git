@@ -12,27 +12,41 @@
                       Yaw轴开环传递函数
                               1
                  H(s) = -------------------
-                          46*S + 394
+                          419.46*S + 3834.3
 													
-													0.02156
-                          ---------
-                          s + 8.506
+  0.002384
+  ---------
+  s + 9.141
+	
+/**************************************************************
+                      Yaw轴开环传递函数
+                              1
+                 H(s) = -------------------
+                          277.5*S + 779.6
+													
+  0.003603
+  ---------
+  s + 2.809
+
 
 速度环PI参数设计：
                  设定截止频率Wc
-                 Kp = 332*Wc
-                 Ki = 211*Wc
+                 Kp = 419.46*Wc
+                 Ki = 3834.3*Wc
 角度环PD参数设计：
                  Kd = Kp/Wc
 **************************************************************/
-#define PID_Ts             0.002f    //2ms
-#define Wc_Speed_Loop      120   //rad/s  带宽 60/6.28 约等 10Hz
-#define Kp_Speed_Loop      46.0f * Wc_Speed_Loop
-#define Ki_Speed_Loop      394.0f * Wc_Speed_Loop    //离散Ki需要乘以Ts
+#define PID_Ts             0.002f    //2ms,pid计算里面包含了，暂时不需要
+#define Wc_Speed_Loop      20   //rad/s  带宽 60/6.28 约等 10Hz
+#define Kp_Speed_Loop      419.46f * Wc_Speed_Loop
+#define Ki_Speed_Loop      3834.3f * Wc_Speed_Loop    //离散Ki需要乘以Ts
 #define Kp_Angle_Loop      0.3f     //Kp任意设置，唯一要调节的参数是Gain_Angle_Loop
 #define Kd_Angle_Loop      (Kp_Angle_Loop/(Wc_Speed_Loop/2))      //离散Kd需要除以Ts
 #define Gain_Angle_Loop    0.5f
 
+#define Wc_pitch            10
+#define kp_speed_pitch      Wc_pitch*277.5f
+#define ki_speed_pitch      Wc_pitch*779.6f
 
 /*PID参数*/
 typedef struct
@@ -60,6 +74,8 @@ typedef struct
 	/* 微分滤波项 */
 	float d_state; // D 项内部滤波状态
 	float d_alpha; // D 项低通系数 0~1，越小越平滑
+	float d_filtered_prev; // 保存上一次滤波后的结果 (初始化必须为 0.0f)
+
 
 	/* 其他项 */
 	float prev_measure;

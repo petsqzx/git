@@ -240,9 +240,9 @@ static uint16_t DJI_Identifier_Cal(DJI_MotorType type, uint8_t MotorID)
 	else if (type == GM6020)
 	{
 		if (MotorID >= 1 && MotorID <= 4)
-			return 0X1FF;
+			return 0X1FE;
 		else if (MotorID >= 5 && MotorID <= 7)
-			return 0X2FF;
+			return 0X2FE;
 		else
 			return 0;
 	}
@@ -303,6 +303,20 @@ void DJI_Fill(DJI_Motor *motor, float data)
 		return;
 
 	float tx_data = data;
+
+    //GM6020 按指令类型统一限幅，包含 PID 与前馈叠加后的输出
+    if (motor->type == GM6020)
+    {
+        if (motor->identifier == DJI_Id_0X1FF ||
+            motor->identifier == DJI_Id_0X2FF)
+        {
+            tx_data = Clamp(tx_data, -GM6020_MAX_V, GM6020_MAX_V);
+        }
+        else
+        {
+            tx_data = Clamp(tx_data, -GM6020_MAX_I, GM6020_MAX_I);
+        }
+    }
 
 	// 离线保护
     DJI_FeedBack feedback;
@@ -435,7 +449,12 @@ void DJI_Rx(DJI_Motor *motor, uint16_t rx_id, uint8_t *rxdata)
 void DJI_Check(DJI_Motor *motor)
 {
     DJI_FeedBack feedback;
-    if (motor != NULL) motor->online = DJI_GetFeedback(motor, &feedback) && feedback.online;
+    if (motor == NULL) return;
+
+    taskENTER_CRITICAL();
+    motor->online = DJI_GetFeedback(motor, &feedback) && feedback.online;
+    motor->feedback.online = motor->online != 0U;
+    taskEXIT_CRITICAL();
 }
 
 /** @brief 在任务临界区内复制反馈，首帧前及超时后均判为离线。 */

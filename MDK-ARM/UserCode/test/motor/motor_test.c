@@ -75,7 +75,7 @@ void Motor_QuickTest_Loop(void)   // 每 1~10ms 调一次
 
     if (DJI_GetFeedback(&test_motor1, &feedback) && feedback.online)
     {
-        // 给定电流值/电压值
+        // 给定电流指令值
         DJI_Fun.DJI_Fill(&test_motor1, 500.0f);
     }
     else
@@ -91,8 +91,8 @@ void Motor_QuickTest_Loop(void)   // 每 1~10ms 调一次
 电机类型	       电机拨码 ID	      发送帧 ID（DJI_Tx 第二参数）	   反馈帧 ID（can_id，接收用）
 M2006 / M3508	  1, 2, 3, 4	         0x200	                       0x201 ~ 0x204
 M2006 / M3508	  5, 6, 7, 8	         0x1FF	                       0x205 ~ 0x208
-GM6020	          1, 2, 3, 4	         0x1FF	                       0x205 ~ 0x208
-GM6020	          5, 6, 7	             0x2FF	                       0x209 ~ 0x20B
+GM6020	          1, 2, 3, 4	         0x1FE	                       0x205 ~ 0x208
+GM6020	          5, 6, 7	             0x2FE	                       0x209 ~ 0x20B
 */
 
 

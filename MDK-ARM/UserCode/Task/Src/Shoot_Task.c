@@ -17,7 +17,7 @@ void Shoot_Task(void *argument);
 uint8_t Shoot_TaskCreate(void)
 {
     shoot_api.init(&shoot);
-   // if(BSP_CAN_StartSelected(BSP_CAN_CHANNEL_2)!=HAL_OK) return 0U;         //fdcan2发射云台只用开一次
+    if(BSP_CAN_StartSelected(BSP_CAN_CHANNEL_2)!=HAL_OK) return 0U;         //fdcan2发射云台只用开一次
     const osThreadAttr_t Shoot_attributes = {
         .name = "Shoot",
         .stack_size = 256 * 4,

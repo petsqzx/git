@@ -40,8 +40,8 @@ typedef enum
     // Shoot_Fric_R2 = 2U,
     Shoot_Supply = 3U,
     //云台CAN-ID
-    Gimbal_DJI_Yaw_Identi = 0x2FFU,
-    Gimbal_DJI_Pitch_Identi = 0x1FFU,
+    Gimbal_DJI_Yaw_Identi = 0x2FFU, //yaw 电压控制
+    Gimbal_DJI_Pitch_Identi = 0x1FEU,
     Gimbal_DJI_Yaw = 5U,
     Gimbal_DJI_Pitch = 2U
 } CAN_TX_RX_ID;
@@ -50,8 +50,8 @@ typedef enum
 电机类型	       电机拨码 ID	      发送帧 ID（DJI_Tx 第二参数）	   反馈帧 ID（can_id，接收用）
 M2006 / M3508	  1, 2, 3, 4	         0x200	                       0x201 ~ 0x204
 M2006 / M3508	  5, 6, 7, 8	         0x1FF	                       0x205 ~ 0x208
-GM6020	          1, 2, 3, 4	         0x1FF	                       0x205 ~ 0x208
-GM6020	          5, 6, 7	             0x2FF	                       0x209 ~ 0x20B
+GM6020	          1, 2, 3, 4	         0x1FE	                       0x205 ~ 0x208
+GM6020	          5, 6, 7	             0x2FE	                       0x209 ~ 0x20B
 */
 
 /* ======================== 公共函数 ======================== */

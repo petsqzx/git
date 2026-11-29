@@ -14,8 +14,8 @@ extern "C"
 
 /* ======================== Logistic曲线参数 ======================== */
 
-#define GIMBAL_SIGMOID_DURATION_S    (0.10f) //过渡时间，至少0.001s
-#define GIMBAL_SIGMOID_FLEXIBLE      (0.2f)  //陡峭程度，范围0.1~20；增大后两端更平缓、中间更快
+#define GIMBAL_SIGMOID_DURATION_S    (0.2f) //过渡时间，至少0.001s
+#define GIMBAL_SIGMOID_FLEXIBLE      (1.0f)  //陡峭程度，范围0.1~20；增大后两端更平缓、中间更快
 
 
 /* ======================== 数据结构 ======================== */

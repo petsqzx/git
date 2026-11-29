@@ -5,17 +5,17 @@
 
 /*======================波形生成函数参数====================*/
 //固定频率幅值sin
-#define sin_amplitude_deg  (5.0f)  //幅值
+#define sin_amplitude_deg  (30.0f)  //幅值
 #define sin_frequency_hz   (1.5f)    //频率
 // 扫频（线性频率，固定幅值）
-#define sweep_amp         (5.0f)   // 输入电压幅值
+#define sweep_amp         (10.0f)   // 输入电压幅值
 #define sweep_start_hz    (0.5f)     // 起始频率Hz
 #define sweep_end_hz      (3.0f)    // 结束频率Hz
 #define sweep_duration    (15.0f)    // 扫频总时长 20秒 (0.5Hz扫到10Hz)
 #define SWEEP_TIME_S      (0.0f)
 // 方波信号
-#define GIMBAL_STEP_LOW_VALUE       (-12.0f)   //低电平目标
-#define GIMBAL_STEP_HIGH_VALUE      (12.0f)   //高电平目标
+#define GIMBAL_STEP_LOW_VALUE       (-5.0f)   //低电平目标
+#define GIMBAL_STEP_HIGH_VALUE      (5.0f)   //高电平目标
 #define GIMBAL_STEP_HOLD_MS         (2000U)  //每个电平保持时间，ms
 // 梯形信号
 #define GIMBAL_TRAP_DOWN_VALUE       (-16.0f)  //下限值，速度环测试时单位为rpm
@@ -45,8 +45,8 @@
 #define M_PI 3.1415926535f
 #endif
 
-#define RADS2RPM    9.5492966f
-#define RPM2RADS    0.104719755f
+#define RADPS2RPM    9.5492966f
+#define RPM2RADPS    0.104719755f
 #define DEG2RAD (M_PI / 180.0f)
 #define RAD2DEG (180.0f / M_PI)
 

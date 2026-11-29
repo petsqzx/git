@@ -40,8 +40,8 @@ extern "C" {
 typedef enum
 {
     SHOOT_FLYWHEEL_OFF = 0,         //摩擦轮失能
-    SHOOT_FLYWHEEL_LOW,             //高速模式
-    SHOOT_FLYWHEEL_HIGH,            //低速模式
+    SHOOT_FLYWHEEL_LOW,             //低速模式
+    SHOOT_FLYWHEEL_HIGH,            //高速模式
     SHOOT_FLYWHEEL_AUTO,            //自动模式
 } SHOOT_FlywheelMode_t;
 

@@ -17,17 +17,19 @@ extern "C" {
 #define GIMBAL_PITCH_MIN_DEG       (-16.0039f) //抬头限位
 #define GIMBAL_PITCH_MAX_DEG       (14.8203f)  //低头限位
 //#define GIMBAL_YAW_CENTER_ECD      (6844)      //yaw机械零点编码器值，绝对编码器
-#define GIMBAL_YAW_CENTER_ECD      (6010)      //add_vision
+//1280
+#define GIMBAL_YAW_CENTER_ECD      (6800)      //add_vision
 #define GIMBAL_PITCH_CENTER_ECD    (1319)      //pitch机械零点编码器值
 #define GIMBAL_YAW_DIRECTION        (1)         //yaw方向
 #define GIMBAL_PITCH_DIRECTION      (1)         //pitch方向
 #define GIMBAL_ENCODER_RESOLUTION  (8192.0f)   //电机编码器一圈计数
-#define GIMBAL_ANGLE_MAX_OUTPUT    (25000.0f)  //角度环最大输出（电压）
+#define GIMBAL_ANGLE_MAX_OUTPUT    ((float)GM6020_MAX_I)  //电机输出电流指令限幅
 
 /* ----------------------前馈补偿参数------------------*/
+//输出按电流指令使用；原拟合系数保留，切换模式后需重新标定
 //pitch选择拟合函数
-#define GIMBAL_FT_PITCH    0          //一阶傅里叶
-#define GIMBAL_L1_PITCH    1          //一阶线性
+#define GIMBAL_FT_PITCH    1          //一阶傅里叶
+#define GIMBAL_L1_PITCH    0          //一阶线性
 //pitch\一阶傅里叶重力前馈补偿
 #define GIMBAL_PITCH_Gfd_FT_a          (0.1f)     //sin乘参
 #define GIMBAL_PITCH_Gfd_FT_b          (0.1f)     //cos乘参

@@ -13,7 +13,8 @@
 // 电机最大电流
 #define M2006_MAX_I 10000
 #define M3508_MAX_I 16384
-#define GM6020_MAX_V 25000    //电压指令
+#define GM6020_MAX_I 16384    //电流指令上限（需电机固件支持电流控制）
+#define GM6020_MAX_V 25000    //电压指令上限
 
 /*观测器*/
 typedef struct
@@ -72,8 +73,8 @@ typedef enum
 	DJI_Id_0X200 = 0X200,
 	DJI_Id_0X1FF = 0X1FF,
 	DJI_Id_0X2FF = 0X2FF,
-	DJI_Id_0X1FE = 0X1FE,     //预留/扩展位
-	DJI_Id_0X2FE = 0X2FE,     //预留/扩展位
+	DJI_Id_0X1FE = 0X1FE,     //GM6020 电流指令
+	DJI_Id_0X2FE = 0X2FE,     //GM6020 电流指令
 } DJI_Identifier;
 
 /*发送缓冲5帧*8字节 */

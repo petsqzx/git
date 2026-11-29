@@ -59,13 +59,14 @@ void PID_Init(PID *Pid, float KP, float KI, float KD, float INTMAX, float I_Star
 	Pid->I_Start = I_Start;
 	Pid->IntMax = INTMAX;
 
-	Pid->d_alpha = 0.20f;
+	Pid->d_alpha = 0.90f;
 	Pid->d_state = 0.0f;
 
 	Pid->OutMax = OUTMAX;
 	Pid->DeadMax = DEAD;
 
 	Pid->prev_measure = 0.0f;
+	Pid->d_filtered_prev = 0.0f;
 
 	Pid->dt_s = 0.0f;
 }
@@ -184,29 +185,42 @@ void PID_DOM_E(PID *Pid, float SetValue, float CurValue)
  */
 void PID_Angle_E(PID *Pid, float SetValue, float CurValue)
 {
-	// 计算时间
+	// 1. 计算时间 (加入强制安全保护)
 	Pid->dt_s = GetTime_dt_s(&Pid->last_tim_us);
-	// 误差+最小角
+	if (Pid->dt_s < 0.0005f) Pid->dt_s = 0.0005f; // 强制最小 0.5ms，防止除零爆炸
+	if (Pid->dt_s > 0.05f)   Pid->dt_s = 0.05f;   // 限制最大 50ms，防止周期过大
+
+	// 2. 误差+最小角
 	Pid->err = Wrap_pi_deg(SetValue - CurValue);
 	Pid->err = Dead(Pid->err, Pid->DeadMax);
-	// 积分分离
+	
+	// 3. 积分分离
 	if (fabsf(Pid->err) < Pid->I_Start)
 		Pid->interr += Pid->err * Pid->dt_s;
 	else
 		Pid->interr *= 0.8;
 
 	Pid->interr = Clamp(Pid->interr, -Pid->IntMax, Pid->IntMax);
-	// 微分先行
+	
+	// 4. 微分先行
 	float measure_dot = Wrap_pi_deg(CurValue - Pid->prev_measure) / Pid->dt_s;
 	Pid->prev_measure = CurValue;
-	// PID计算
+	
+	// 5. 一阶低通滤波 (使用结构体保存的历史变量)
+	float measure_dot_filtered = Pid->d_alpha * Pid->d_filtered_prev + (1.0f - Pid->d_alpha) * measure_dot;
+	Pid->d_filtered_prev = measure_dot_filtered; // 保存历史状态
+	
+	// 6. PID计算
 	Pid->Kp_Out = Pid->kp * Pid->err;
 	Pid->Ki_Out = Pid->ki * Pid->interr;
-	Pid->Kd_Out = -Pid->kd * measure_dot;
+	Pid->Kd_Out = -Pid->kd * measure_dot_filtered; // <--- 这里改成滤波后的变量！
+	
 	Pid->PID_Out = Pid->Kp_Out + Pid->Ki_Out + Pid->Kd_Out;
-	// 输出限幅
+	
+	// 7. 输出限幅
 	Pid->PID_Out = Clamp(Pid->PID_Out, -Pid->OutMax, Pid->OutMax);
-	// 更新
+	
+	// 8. 更新
 	Pid->err_last = Pid->err;
 }
 
@@ -223,5 +237,6 @@ void Clear_PID(PID *Pid)
 	Pid->err = 0.0f;
 	Pid->err_last = 0.0f;
 	Pid->PID_Out = 0.0f;
+	Pid->d_filtered_prev=0.0f;
 	Pid->last_tim_us = GetTime_us_32();
 }

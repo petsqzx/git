@@ -17,7 +17,7 @@ extern  "C" {
 
 /* 调试时只改这一行，重新编译即可 */
 //注意：没有fdcan通道启动没有互斥处理，不要同时启动同一fdcanx
-#define DBG_ENABLE_MASK  (DBG_TASK_TEST)   
+#define DBG_ENABLE_MASK  (DBG_TASK_DATA|DBG_TASK_GIMBAL)   
 
 /* 调试掩码：每个任务一位，按需打开 */
 #define DBG_TASK_DATA       (1U << 0)

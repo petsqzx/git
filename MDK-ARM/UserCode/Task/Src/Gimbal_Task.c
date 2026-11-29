@@ -23,13 +23,13 @@ void Gimbal_Task(void *argument);
 //pitch测试
 static volatile float pitch_test_deg = 0.0f; //单电机模式的编码器目标角度
 static volatile float pitch_test_rpm = 0.0f;
-static volatile float pitch_test_V = 0.0f;
+static volatile float pitch_test_i = 0.0f;
 static volatile float pitch_fdfor;
 static volatile float pitch_output;
 //yaw测试
-static volatile float yaw_test_deg = 0.0f; //单电机模式的编码器目标角度
+static volatile float yaw_test_deg = 60.0f; //单电机模式的编码器目标角度
 static volatile float yaw_test_rpm = 30.0f;
-static volatile float yaw_test_V = 0.0f;
+static volatile float yaw_test_v = 0.0f;
 static volatile float yaw_fdfor;
 static volatile float yaw_output;
 
@@ -73,12 +73,12 @@ void Gimbal_Task(void *argument)
         gimbal_api.check_online(&gimbal);
 
 #if GIMBAL_DEBUG_TRACK_WAVA
-        sin_target_output = GIMBAL_WaveSweep();            //输出波形change
+        sin_target_output = GIMBAL_WaveStep();            //输出波形change
 #endif
 
 #if GIMBAL_DEBUG_SINGLE_MOTOR
 #if GIMBAL_DEBUG_TRACK_WAVA
-        GIMBAL_DebugSingleMotor(&gimbal,pitch_test_rpm,sin_target_output,yaw_test_rpm,yaw_test_deg);
+        GIMBAL_DebugSingleMotor(&gimbal,pitch_test_rpm,pitch_test_deg,yaw_test_rpm,yaw_test_deg);
 #else
         GIMBAL_DebugSingleMotor(&gimbal,pitch_test_rpm,pitch_test_deg,yaw_test_rpm,yaw_test_deg);
         
@@ -132,7 +132,7 @@ static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_targe
         ((float)control->motors.pitch.feedback.angle - control->axis.pitch_center_ecd) /
         GIMBAL_ENCODER_RESOLUTION * 360.0f); 
 //pitch目标角度/速度
-    control->target.pitch = pitch_target_deg;       //pitch目标角度设置
+    control->target.pitch = pitch_target_deg * DEG2RAD;       //pitch目标角度设置
     control->target.pitch = Clamp(control->target.pitch, GIMBAL_PITCH_MIN_DEG, GIMBAL_PITCH_MAX_DEG);
     //control->target.pitch = pitch_target_rpm * RPM2RADS;     //pitch目标角速度设置
 	//control->target.pitch = Clamp(control->target.pitch, 2.0f , 2.0f);      //pitch角速度限幅		
@@ -143,8 +143,8 @@ static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_targe
         ((float)control->motors.yaw.feedback.angle - control->axis.yaw_center_ecd) /
         GIMBAL_ENCODER_RESOLUTION * 360.0f);       
 //yaw目标角度/速度
-    //control->target.yaw = yaw_target_deg;           //yaw目标角度设置
-	control->target.yaw = yaw_target_rpm * RPM2RADS;    //yaw目标角速度设置
+    control->target.yaw = yaw_target_deg * DEG2RAD;           //yaw目标角度设置
+	//control->target.yaw = yaw_target_rpm * RPM2RADPS;    //yaw目标角速度设置
 	//control->target.pitch = Clamp(control->target.pitch, 2.0f , 2.0f);      //yaw角速度限幅		
 
     if ( control->motors.pitch.online && control->motors.yaw.online)
@@ -159,11 +159,11 @@ static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_targe
 			control->target.pitch = GIMBAL_SmoothPitchSigmoid((float)control->target.pitch);
 
 #endif			
-			 PID_Angle_E(&control->pid.pitch_position, control->target.pitch, control->axis.pitch);
+			 PID_Angle_E(&control->pid.pitch_position, control->target.pitch, -control->axis.pitch * DEG2RAD);
 			// PID_DOM_E(&control->pid.pitch_speed,control->pid.pitch_position.PID_Out,control->motors.pitch.feedback.rpm);
-			PID_Base_E(&control->pid.pitch_speed, control->pid.pitch_position.PID_Out,control->motors.pitch.observer.dq_est);
+			//PID_Base_E(&control->pid.pitch_speed, control->pid.pitch_position.PID_Out,control->motors.pitch.observer.dq_est);
 			
-#if 1
+#if 0
 	  if(control->motors.pitch.feedback.rpm > 0.0f)
 		{
 			pitch_fdfor = GIMBAL_PitchFeedForwardCalculateDown(control->axis.pitch);
@@ -171,32 +171,37 @@ static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_targe
 		else pitch_fdfor = GIMBAL_PitchFeedForwardCalculateUp(control->axis.pitch);
 #endif
 		
-       // pitch_fdfor = GIMBAL_PitchFeedForwardCalculate(control->axis.pitch);
-        pitch_output = control->pid.pitch_speed.PID_Out ;
+        pitch_fdfor = GIMBAL_PitchFeedForwardCalculate(-control->axis.pitch);
+        pitch_output = control->pid.pitch_position.PID_Out + pitch_fdfor;
 			 // pitch_output =  pitch_fdfor;
-			pitch_output = Clamp(pitch_output, -GM6020_MAX_V, GM6020_MAX_V);
+			pitch_output = Clamp(pitch_output, -GM6020_MAX_I, GM6020_MAX_I);
       
          /*================yaw调试赋值区====================*/
      //  PID_Angle_E(&control->pid.yaw_position,control->target.yaw,control->axis.yaw);
      //  PID_DOM_E(&control->pid.yaw_speed,control->pid.yaw_position.PID_Out,control->motors.yaw.observer.dq_est);
      //   PID_Base_E(&control->pid.yaw_speed ,control->target.yaw,control->motors.yaw.observer.dq_est);
+#if GIMBAL_DEBUG_SMOOTH
 
-			PID_Angle_E(&control->pid.yaw_position, -vision_data.target_yaw_deg, -vision_data.feedback_yaw_deg);  
-		  PID_DOM_E(&control->pid.yaw_speed,
+			control->target.yaw = GIMBAL_SmoothPitchSigmoid((float)control->target.yaw);
+
+#endif	
+
+			PID_Angle_E(&control->pid.yaw_position, control->target.yaw, control->axis.yaw * DEG2RAD);  
+		  PID_Base_E(&control->pid.yaw_speed,
               GIMBAL_YAW_DIRECTION * control->pid.yaw_position.PID_Out,
-              control->motors.yaw.feedback.rpm);
+              control->motors.yaw.observer.dq_est);
      //  yaw_fdfor = GIMBAL_YawFeedForwardCalculate(control->axis.yaw,yaw_target_rpm);
 		    yaw_output = control->pid.yaw_speed.PID_Out;
         yaw_output = Clamp(yaw_output, -GM6020_MAX_V, GM6020_MAX_V);
 
-        DJI_Fun.DJI_Fill(&control->motors.yaw, 0.0f);
-	   	DJI_Fun.DJI_Fill(&control->motors.pitch, pitch_output);
+        DJI_Fun.DJI_Fill(&control->motors.yaw, yaw_output);
+	    	DJI_Fun.DJI_Fill(&control->motors.pitch, pitch_output);
     }
     else
     {
         Clear_PID(&control->pid.pitch_position);
         Clear_PID(&control->pid.pitch_speed);
-		Clear_PID(&control->pid.yaw_position);
+		    Clear_PID(&control->pid.yaw_position);
         Clear_PID(&control->pid.yaw_speed);
         //初始化微分历史，避免从零测量值突然切入。
         control->pid.pitch_position.prev_measure = control->axis.pitch;
@@ -224,13 +229,13 @@ static void GIMBAL_DebugVofa(const GIMBAL_Control_t *control, const IMU_Data *im
 //        last_vofa_tick = vofa_tick;
         
         float data[8] = {
-            (float)control->target.pitch,
-            (float)control->axis.pitch,
-            (float)control->motors.pitch.feedback.current,
-            (float)pitch_output,
-			      (float)sin_target_output,
-            (float)control->pid.pitch_position.PID_Out,
-            (float)control->pid.pitch_speed.PID_Out,
+            (float)control->target.yaw * RAD2DEG,
+            (float)control->target.pitch * RAD2DEG,
+            (float)-vision_data.feedback_yaw_deg,
+			      (float)-vision_data.feedback_pitch_deg,
+            (float)control->pid.yaw_position.PID_Out,
+						(float)control->pid.yaw_speed.PID_Out,
+            (float)control->pid.yaw_position.Kd_Out,
 						(float)HAL_GetTick()
         };
         Vofa_SendFloat(&huart3, data, 8U);

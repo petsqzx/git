@@ -153,7 +153,40 @@
           <Name>-U-O142 -O2254 -SF5000 -C0 -A0 -I0 -HNlocalhost -HP7184 -P1 -N00("ARM CoreSight SW-DP (ARM Core") -D00(6BA02477) -L00(0) -TO131090 -TC10000000 -TT10000000 -TP21 -TDS8007 -TDT0 -TDC1F -TIEFFFFFFFF -TIP8 -FO15 -FD20000000 -FC1000 -FN1 -FF0STM32H72x-73x_1024.FLM -FS08000000 -FL0100000 -FP0($$Device:STM32H723ZGTx$CMSIS\Flash\STM32H72x-73x_1024.FLM) -WA0 -WE0 -WVCE4 -WS2710 -WM0 -WP2 -WK0-R0</Name>
         </SetRegEntry>
       </TargetDriverDllRegistry>
-      <Breakpoint/>
+      <Breakpoint>
+        <Bp>
+          <Number>0</Number>
+          <Type>0</Type>
+          <LineNumber>129</LineNumber>
+          <EnabledFlag>0</EnabledFlag>
+          <Address>134262672</Address>
+          <ByteObject>0</ByteObject>
+          <HtxType>0</HtxType>
+          <ManyObjects>0</ManyObjects>
+          <SizeOfObject>0</SizeOfObject>
+          <BreakByAccess>0</BreakByAccess>
+          <BreakIfRCount>1</BreakIfRCount>
+          <Filename>.\UserCode\Task\Src\Data_Task.c</Filename>
+          <ExecCommand></ExecCommand>
+          <Expression>\\stm32h723_car2\UserCode/Task/Src/Data_Task.c\129</Expression>
+        </Bp>
+        <Bp>
+          <Number>1</Number>
+          <Type>0</Type>
+          <LineNumber>124</LineNumber>
+          <EnabledFlag>0</EnabledFlag>
+          <Address>134262644</Address>
+          <ByteObject>0</ByteObject>
+          <HtxType>0</HtxType>
+          <ManyObjects>0</ManyObjects>
+          <SizeOfObject>0</SizeOfObject>
+          <BreakByAccess>0</BreakByAccess>
+          <BreakIfRCount>1</BreakIfRCount>
+          <Filename>.\UserCode\Task\Src\Data_Task.c</Filename>
+          <ExecCommand></ExecCommand>
+          <Expression>\\stm32h723_car2\UserCode/Task/Src/Data_Task.c\124</Expression>
+        </Bp>
+      </Breakpoint>
       <WatchWindow1>
         <Ww>
           <count>0</count>
@@ -193,69 +226,89 @@
         <Ww>
           <count>7</count>
           <WinNumber>1</WinNumber>
-          <ItemText>shoot.motors</ItemText>
-        </Ww>
-        <Ww>
-          <count>8</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>Gimbal</ItemText>
+          <ItemText>gimbal,0x0A</ItemText>
         </Ww>
       </WatchWindow1>
       <WatchWindow2>
         <Ww>
           <count>0</count>
           <WinNumber>2</WinNumber>
-          <ItemText>gimbal,0x0A</ItemText>
+          <ItemText>gimbal.motors.feedback,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>1</count>
           <WinNumber>2</WinNumber>
-          <ItemText>gimbal.motors.feedback,0x0A</ItemText>
+          <ItemText>gimbal.pid.pitch_position</ItemText>
         </Ww>
         <Ww>
           <count>2</count>
           <WinNumber>2</WinNumber>
-          <ItemText>gimbal.pid.pitch_position</ItemText>
+          <ItemText>gimbal.pid.pitch_speed</ItemText>
         </Ww>
         <Ww>
           <count>3</count>
           <WinNumber>2</WinNumber>
-          <ItemText>gimbal.pid.pitch_speed</ItemText>
+          <ItemText>\\stm32h723_car2\UserCode/Task/Src/Gimbal_Task.c\yaw_test_deg</ItemText>
         </Ww>
         <Ww>
           <count>4</count>
           <WinNumber>2</WinNumber>
-          <ItemText>\\stm32h723_car2\UserCode/Task/Src/Gimbal_Task.c\yaw_test_deg</ItemText>
+          <ItemText>\\stm32h723_car2\UserCode/Task/Src/Gimbal_Task.c\pitch_output</ItemText>
         </Ww>
         <Ww>
           <count>5</count>
           <WinNumber>2</WinNumber>
-          <ItemText>\\stm32h723_car2\UserCode/Task/Src/Gimbal_Task.c\pitch_output</ItemText>
+          <ItemText>\\stm32h723_car2\UserCode/Task/Src/Gimbal_Task.c\pitch_test_deg</ItemText>
         </Ww>
         <Ww>
           <count>6</count>
           <WinNumber>2</WinNumber>
-          <ItemText>\\stm32h723_car2\UserCode/Task/Src/Gimbal_Task.c\pitch_test_deg</ItemText>
+          <ItemText>test_dm</ItemText>
         </Ww>
         <Ww>
           <count>7</count>
           <WinNumber>2</WinNumber>
-          <ItemText>test_dm</ItemText>
+          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_set_pos</ItemText>
         </Ww>
         <Ww>
           <count>8</count>
           <WinNumber>2</WinNumber>
-          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_set_pos</ItemText>
+          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_set_v</ItemText>
         </Ww>
         <Ww>
           <count>9</count>
           <WinNumber>2</WinNumber>
-          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_set_v</ItemText>
+          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_set_torque</ItemText>
         </Ww>
         <Ww>
           <count>10</count>
           <WinNumber>2</WinNumber>
-          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_set_torque</ItemText>
+          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_set_kp</ItemText>
+        </Ww>
+        <Ww>
+          <count>11</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_set_kd</ItemText>
+        </Ww>
+        <Ww>
+          <count>12</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>\\stm32h723_car2\UserCode/test/motor/motor_test.c\dm_test_enable</ItemText>
+        </Ww>
+        <Ww>
+          <count>13</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>gimbal.pid.yaw_speed</ItemText>
+        </Ww>
+        <Ww>
+          <count>14</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>gimbal.pid.yaw_position</ItemText>
+        </Ww>
+        <Ww>
+          <count>15</count>
+          <WinNumber>2</WinNumber>
+          <ItemText>\\stm32h723_car2\UserCode/Apps/Src/Gimbal_Control.c</ItemText>
         </Ww>
       </WatchWindow2>
       <MemoryWindow1>
