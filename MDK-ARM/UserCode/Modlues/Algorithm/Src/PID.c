@@ -142,7 +142,7 @@ void PID_SMC_E(PID *Pid, float SetValue, float CurValue)
 
 /**
  * @brief 串级PID计算
- * @details 串级PID计算，包含比例、积分、微分项
+ * @details 串级PID计算，包含比例、积分、微分项、kd项一阶滤波
  * @param Pid PID结构体指针
  * @param SetValue 设定值
  * @param CurValue 当前值

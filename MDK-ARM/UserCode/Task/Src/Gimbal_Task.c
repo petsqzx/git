@@ -6,6 +6,7 @@
 #include "BSP_Math.h"
 #include "Gimbal_Control.h"
 #include "gimbal_trajectory.h"
+#include "waveform.h"
 // 提供文件
 #include "cmsis_os2.h"
 #include "math.h"
@@ -73,7 +74,7 @@ void Gimbal_Task(void *argument)
         gimbal_api.check_online(&gimbal);
 
 #if GIMBAL_DEBUG_TRACK_WAVA
-        sin_target_output = GIMBAL_WaveStep();            //输出波形change
+        sin_target_output = WAVEFORM_GenerateStep();            //输出波形change
 #endif
 
 #if GIMBAL_DEBUG_SINGLE_MOTOR

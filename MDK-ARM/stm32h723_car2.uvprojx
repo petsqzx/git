@@ -826,6 +826,16 @@
               <FilePath>.\UserCode\Modlues\Algorithm\Inc\gimbal_trajectory.h</FilePath>
             </File>
             <File>
+              <FileName>waveform.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\UserCode\Modlues\Algorithm\Src\waveform.c</FilePath>
+            </File>
+            <File>
+              <FileName>waveform.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\UserCode\Modlues\Algorithm\Inc\waveform.h</FilePath>
+            </File>
+            <File>
               <FileName>dm.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\UserCode\Modlues\Device\Inc\dm.h</FilePath>

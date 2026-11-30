@@ -3,28 +3,6 @@
 #include "main.h"
 #include <stdbool.h>
 
-/*======================波形生成函数参数====================*/
-//固定频率幅值sin
-#define sin_amplitude_deg  (30.0f)  //幅值
-#define sin_frequency_hz   (1.5f)    //频率
-// 扫频（线性频率，固定幅值）
-#define sweep_amp         (10.0f)   // 输入电压幅值
-#define sweep_start_hz    (0.5f)     // 起始频率Hz
-#define sweep_end_hz      (3.0f)    // 结束频率Hz
-#define sweep_duration    (15.0f)    // 扫频总时长 20秒 (0.5Hz扫到10Hz)
-#define SWEEP_TIME_S      (0.0f)
-// 方波信号
-#define GIMBAL_STEP_LOW_VALUE       (-5.0f)   //低电平目标
-#define GIMBAL_STEP_HIGH_VALUE      (5.0f)   //高电平目标
-#define GIMBAL_STEP_HOLD_MS         (2000U)  //每个电平保持时间，ms
-// 梯形信号
-#define GIMBAL_TRAP_DOWN_VALUE       (-16.0f)  //下限值，速度环测试时单位为rpm
-#define GIMBAL_TRAP_UP_VALUE         (13.0f)   //上限值，速度环测试时单位为rpm
-#define GIMBAL_TRAP_RISE_MS          (6000U)  //匀速上升时间
-#define GIMBAL_TRAP_UP_HOLD_MS       (1000U)  //上限保持时间
-#define GIMBAL_TRAP_FALL_MS          (6000U)  //匀速下降时间
-#define GIMBAL_TRAP_DOWN_HOLD_MS     (1000U)  //下限保持时间
-
 //一阶低通滤波             
 #define LAST_F_VALUE  0.0f;     // 全局或静态变量，保存上一次的滤波结果
 #define ALPHA 0.1f              // 滤波系数 (通常设为 0.01 ~ 0.3 之间，根据实际调试)
@@ -100,12 +78,6 @@ void Saturate(uint8_t num, float Data[], float limit);
 float sign(float s);
 // 饱和函数
 float sat(float s, float phi);
-
-/*============================== 波形生成 ==========================*/
-float GIMBAL_WaveStep(void);
-float GIMBAL_WaveSweep(void);
-float GIMBAL_WaveSin(void);
-float GIMBAL_WaveTrapezoid(void);
 
 float FirstOrderFilter(float new_value);    //一阶低通滤波
 

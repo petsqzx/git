@@ -22,11 +22,103 @@ Dialog DLL:      TCM.DLL V1.56.6.0
  
 <h2>Project:</h2>
 D:\stm32Cube_MX\robomaster\stm32h723\stm32h723_car2_addGimbal\MDK-ARM\stm32h723_car2.uvprojx
-Project File Date:  11/27/2026
+Project File Date:  11/30/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\Keil5New\ARM\ARMCC\Bin'
 Build target 'stm32h723_car2'
+compiling motor_test.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+UserCode\test\motor\motor_test.c: 1 warning, 0 errors
+compiling waveform.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+UserCode\Modlues\Algorithm\Src\waveform.c: 1 warning, 0 errors
+compiling BSP_Time.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+UserCode\BSP\Src\BSP_Time.c: 1 warning, 0 errors
+compiling BSP_Math.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+UserCode\BSP\Src\BSP_Math.c(1222): warning:  #1-D: last line of file ends without a newline
+  }
+UserCode\BSP\Src\BSP_Math.c: 2 warnings, 0 errors
+compiling Shoot_Control.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+./UserCode/Modlues/Algorithm/Inc/PID.h(21): warning:  #9-D: nested comment is not allowed
+  /**************************************************************
+./UserCode/Task/Inc/Shoot_Task.h(20): warning:  #1-D: last line of file ends without a newline
+  #endif
+./UserCode/Task/Inc/Data_Task.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+UserCode\Apps\Src\Shoot_Control.c: 4 warnings, 0 errors
+compiling IMU.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+UserCode\Modlues\Device\Src\IMU.c: 1 warning, 0 errors
+compiling BSP_UART.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+UserCode\BSP\Src\BSP_UART.c: 1 warning, 0 errors
+compiling Data_Task.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+./UserCode/Task/Inc/Data_Task.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+./UserCode/Task/Inc/test_task.h(10): warning:  #1-D: last line of file ends without a newline
+  #endif
+./UserCode/Modlues/Algorithm/Inc/PID.h(21): warning:  #9-D: nested comment is not allowed
+  /**************************************************************
+./UserCode/Task/Inc/shoot_task.h(20): warning:  #1-D: last line of file ends without a newline
+  #endif
+UserCode\Task\Src\Data_Task.c(212): warning:  #1-D: last line of file ends without a newline
+  }
+UserCode\Task\Src\Data_Task.c(191): warning:  #177-D: function "GIMBAL_DebugVofa1"  was declared but never referenced
+  static void GIMBAL_DebugVofa1(const GIMBAL_Control_t *control, const IMU_Data *imu_data)
+UserCode\Task\Src\Data_Task.c: 7 warnings, 0 errors
+compiling Remote.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+UserCode\Modlues\Device\Src\Remote.c(202): warning:  #177-D: variable "last_crc_err_cnt"  was declared but never referenced
+  static uint32_t last_crc_err_cnt;
+UserCode\Modlues\Device\Src\Remote.c(203): warning:  #177-D: variable "last_frame_cnt"  was declared but never referenced
+  static uint32_t last_frame_cnt;
+UserCode\Modlues\Device\Src\Remote.c: 3 warnings, 0 errors
+compiling Gimbal_Task.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+./UserCode/Task/Inc/test_task.h(10): warning:  #1-D: last line of file ends without a newline
+  #endif
+./UserCode/Modlues/Algorithm/Inc/PID.h(21): warning:  #9-D: nested comment is not allowed
+  /**************************************************************
+./UserCode/Task/Inc/shoot_task.h(20): warning:  #1-D: last line of file ends without a newline
+  #endif
+./UserCode/Task/Inc/data_task.h(15): warning:  #1-D: last line of file ends without a newline
+  #endif
+./UserCode/Modlues/Algorithm/Inc/gimbal_trajectory.h(77): warning:  #1-D: last line of file ends without a newline
+  #endif /* GIMBAL_TRAJECTORY_H */
+UserCode\Task\Src\Gimbal_Task.c(15): warning:  #177-D: function "GIMBAL_DebugSingleMotor"  was declared but never referenced
+  static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_target_rpm, float pitch_target_deg, float yaw_target_rpm, float yaw_target_deg);
+UserCode\Task\Src\Gimbal_Task.c(17): warning:  #177-D: function "GIMBAL_CalculateYawFeedforward"  was declared but never referenced
+  static float GIMBAL_CalculateYawFeedforward(float angle_deg, float target_rpm);
+UserCode\Task\Src\Gimbal_Task.c: 8 warnings, 0 errors
+compiling PID.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+./UserCode/Modlues/Algorithm/Inc/PID.h(21): warning:  #9-D: nested comment is not allowed
+  /**************************************************************
+UserCode\Modlues\Algorithm\Src\PID.c(92): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  		Pid->interr *= 0.8;
+UserCode\Modlues\Algorithm\Src\PID.c(124): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  		Pid->interr *= 0.8;
+UserCode\Modlues\Algorithm\Src\PID.c(161): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  		Pid->interr *= 0.8;
+UserCode\Modlues\Algorithm\Src\PID.c(201): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  		Pid->interr *= 0.8;
+UserCode\Modlues\Algorithm\Src\PID.c: 6 warnings, 0 errors
 compiling Gimbal_Control.c...
 ../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
       } locals
@@ -45,10 +137,14 @@ UserCode\Apps\Src\Gimbal_Control.c(550): warning:  #1-D: last line of file ends 
 UserCode\Apps\Src\Gimbal_Control.c(13): warning:  #177-D: function "GIMBAL_UpdatePitchLimit"  was declared but never referenced
   static void GIMBAL_UpdatePitchLimit(GIMBAL_Control_t *gimbal);
 UserCode\Apps\Src\Gimbal_Control.c: 8 warnings, 0 errors
+compiling DJI.c...
+../Drivers/CMSIS/Include/cachel1_armv7.h(188): warning:  #1041-D: alignment for an auto object may not be larger than 8
+      } locals
+UserCode\Modlues\Device\Src\DJI.c: 1 warning, 0 errors
 linking...
-Program Size: Code=56096 RO-data=1148 RW-data=248 ZI-data=28584  
+Program Size: Code=57524 RO-data=1196 RW-data=320 ZI-data=28584  
 FromELF: creating hex file...
-"stm32h723_car2\stm32h723_car2.axf" - 0 Error(s), 8 Warning(s).
+"stm32h723_car2\stm32h723_car2.axf" - 0 Error(s), 44 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -71,7 +167,7 @@ Package Vendor: Keil
 
    * Component: ARM::CMSIS:CORE@6.4.0
       Include file:  CMSIS/Core/Include/tz_context.h
-Build Time Elapsed:  00:00:05
+Build Time Elapsed:  00:00:28
 </pre>
 </body>
 </html>
