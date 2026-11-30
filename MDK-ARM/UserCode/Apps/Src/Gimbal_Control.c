@@ -5,7 +5,7 @@
 #include "Data_Task.h"
 #include "CanManage.h"
 #include "Gimbal_Task.h"
-#include "gimbal_trajectory.h"
+#include "trajectory.h"
 #include <math.h>
 #include <string.h>
 
@@ -153,8 +153,8 @@ static void GIMBAL_UpdateCMD(GIMBAL_Control_t *gimbal)
     gimbal->cmd.auto_aim = 1U;              //add_vision
 #if GIMBAL_DEBUG_SMOOTH
 
-			gimbal->cmd.pitch_target = GIMBAL_SmoothPitchSigmoid((float)gimbal->cmd.pitch_target);
-	//		gimbal->cmd.yaw_target = GIMBAL_SmoothPitchSigmoid((float)gimbal->cmd.yaw_target);
+			gimbal->cmd.pitch_target = TRAJECTORY_SmoothPitchSigmoid((float)gimbal->cmd.pitch_target);
+	//		gimbal->cmd.yaw_target = TRAJECTORY_SmoothPitchSigmoid((float)gimbal->cmd.yaw_target);
 #endif
 }
 

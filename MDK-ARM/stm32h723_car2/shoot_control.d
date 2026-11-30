@@ -57,6 +57,7 @@ stm32h723_car2\shoot_control.o: ./UserCode/Apps/Inc/CanManage.h
 stm32h723_car2\shoot_control.o: ./UserCode/Modlues/Device/Inc/dm.h
 stm32h723_car2\shoot_control.o: ./UserCode/Task/Inc/Shoot_Task.h
 stm32h723_car2\shoot_control.o: ./UserCode/Task/Inc/Data_Task.h
+stm32h723_car2\shoot_control.o: ./UserCode/Modlues/Device/Inc/vision_link.h
 stm32h723_car2\shoot_control.o: ./UserCode/Modlues/Device/Inc/vision_protocol.h
 stm32h723_car2\shoot_control.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdlib.h
 stm32h723_car2\shoot_control.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\string.h

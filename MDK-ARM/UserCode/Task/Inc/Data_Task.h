@@ -5,10 +5,8 @@
 
 // 提供文件
 #include "main.h"
-#include "vision_protocol.h"
+#include "vision_link.h"
 #include <stdint.h>
-
-extern VISION_PROTOCOL_Data_t vision_data;
 
 uint8_t Data_TaskCreate(void);
 

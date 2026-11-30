@@ -57,6 +57,7 @@ stm32h723_car2\gimbal_control.o: ./UserCode/BSP/Inc/BSP_Math.h
 stm32h723_car2\gimbal_control.o: ./UserCode/BSP/Inc/BSP_CAN.h
 stm32h723_car2\gimbal_control.o: ../Core/Inc/fdcan.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Task/Inc/Data_Task.h
+stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Device/Inc/vision_link.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Device/Inc/vision_protocol.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Apps/Inc/CanManage.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Device/Inc/dm.h
@@ -66,5 +67,5 @@ stm32h723_car2\gimbal_control.o: ./UserCode/Task/Inc/test_task.h
 stm32h723_car2\gimbal_control.o: ./UserCode/test/motor/motor_test.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Task/Inc/shoot_task.h
 stm32h723_car2\gimbal_control.o: ./UserCode/Apps/Inc/shoot_control.h
-stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Algorithm/Inc/gimbal_trajectory.h
+stm32h723_car2\gimbal_control.o: ./UserCode/Modlues/Algorithm/Inc/trajectory.h
 stm32h723_car2\gimbal_control.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\string.h

@@ -3,10 +3,6 @@
 #include "main.h"
 #include <stdbool.h>
 
-//一阶低通滤波             
-#define LAST_F_VALUE  0.0f;     // 全局或静态变量，保存上一次的滤波结果
-#define ALPHA 0.1f              // 滤波系数 (通常设为 0.01 ~ 0.3 之间，根据实际调试)
-
 // --- 数学工具函数 ---
 #define Clamp(x, lower, upper) (x >= upper ? upper : (x <= lower ? lower : x))
 #define Dead(x, deadband) (x >= deadband || x <= -deadband ? x : 0)
@@ -78,8 +74,6 @@ void Saturate(uint8_t num, float Data[], float limit);
 float sign(float s);
 // 饱和函数
 float sat(float s, float phi);
-
-float FirstOrderFilter(float new_value);    //一阶低通滤波
 
 
 /* =============================== 2D 矩阵计算 =============================== */

@@ -46,6 +46,7 @@ stm32h723_car2\data_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/p
 stm32h723_car2\data_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
 stm32h723_car2\data_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
 stm32h723_car2\data_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+stm32h723_car2\data_task.o: ./UserCode/Modlues/Device/Inc/vision_link.h
 stm32h723_car2\data_task.o: ./UserCode/Modlues/Device/Inc/vision_protocol.h
 stm32h723_car2\data_task.o: D:\Keil5New\ARM\ARMCC\Bin\..\include\stdbool.h
 stm32h723_car2\data_task.o: ./UserCode/BSP/Inc/BSP_UART.h
@@ -66,5 +67,3 @@ stm32h723_car2\data_task.o: ./UserCode/BSP/Inc/BSP_Time.h
 stm32h723_car2\data_task.o: ./UserCode/Apps/Inc/Gimbal_control.h
 stm32h723_car2\data_task.o: ./UserCode/BSP/Inc/BSP_Math.h
 stm32h723_car2\data_task.o: ../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h
-stm32h723_car2\data_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
-stm32h723_car2\data_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h

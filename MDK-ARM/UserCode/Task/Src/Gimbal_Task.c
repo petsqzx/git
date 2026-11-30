@@ -5,7 +5,7 @@
 #include "BSP_Time.h"
 #include "BSP_Math.h"
 #include "Gimbal_Control.h"
-#include "gimbal_trajectory.h"
+#include "trajectory.h"
 #include "waveform.h"
 // 提供文件
 #include "cmsis_os2.h"
@@ -157,7 +157,7 @@ static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_targe
 			             //add_vision
 #if GIMBAL_DEBUG_SMOOTH
 
-			control->target.pitch = GIMBAL_SmoothPitchSigmoid((float)control->target.pitch);
+			control->target.pitch = TRAJECTORY_SmoothPitchSigmoid((float)control->target.pitch);
 
 #endif			
 			 PID_Angle_E(&control->pid.pitch_position, control->target.pitch, -control->axis.pitch * DEG2RAD);
@@ -183,7 +183,7 @@ static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_targe
      //   PID_Base_E(&control->pid.yaw_speed ,control->target.yaw,control->motors.yaw.observer.dq_est);
 #if GIMBAL_DEBUG_SMOOTH
 
-			control->target.yaw = GIMBAL_SmoothPitchSigmoid((float)control->target.yaw);
+			control->target.yaw = TRAJECTORY_SmoothPitchSigmoid((float)control->target.yaw);
 
 #endif	
 

@@ -58,6 +58,7 @@ stm32h723_car2\task_config.o: ./UserCode/Task/Inc/shoot_task.h
 stm32h723_car2\task_config.o: ./UserCode/Apps/Inc/shoot_control.h
 stm32h723_car2\task_config.o: ./UserCode/Modlues/Algorithm/Inc/PID.h
 stm32h723_car2\task_config.o: ./UserCode/Task/Inc/data_task.h
+stm32h723_car2\task_config.o: ./UserCode/Modlues/Device/Inc/vision_link.h
 stm32h723_car2\task_config.o: ./UserCode/Modlues/Device/Inc/vision_protocol.h
 stm32h723_car2\task_config.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h
 stm32h723_car2\task_config.o: ../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h

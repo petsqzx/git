@@ -1,5 +1,5 @@
-#ifndef GIMBAL_TRAJECTORY_H
-#define GIMBAL_TRAJECTORY_H
+#ifndef TRAJECTORY_H
+#define TRAJECTORY_H
 
 #include <stdbool.h>
 
@@ -10,12 +10,12 @@ extern "C"
 
 /* ======================== 5次多项式曲线参数 ======================== */
 
-#define GIMBAL_SMOOTH_DURATION_S    (0.15f) //目标过渡时间，s
+#define TRAJECTORY_SMOOTH_DURATION_S    (0.15f) //目标过渡时间，s
 
 /* ======================== Logistic曲线参数 ======================== */
 
-#define GIMBAL_SIGMOID_DURATION_S    (0.2f) //过渡时间，至少0.001s
-#define GIMBAL_SIGMOID_FLEXIBLE      (1.0f)  //陡峭程度，范围0.1~20；增大后两端更平缓、中间更快
+#define TRAJECTORY_SIGMOID_DURATION_S    (0.2f) //过渡时间，至少0.001s
+#define TRAJECTORY_SIGMOID_FLEXIBLE      (1.0f)  //陡峭程度，范围0.1~20；增大后两端更平缓、中间更快
 
 
 /* ======================== 数据结构 ======================== */
@@ -32,14 +32,14 @@ typedef struct
     float target_deg;        //本段终点角度
 
     bool active;             //是否正在执行规划
-} GIMBAL_Trajectory_t;
+} TRAJECTORY_t;
 
 /* ======================== 函数声明 ======================== */
 
 /**
  * @brief 初始化规划器，或将规划状态复位到指定角度
  */
-bool GIMBAL_Trajectory_Init(GIMBAL_Trajectory_t *trajectory,
+bool TRAJECTORY_Init(TRAJECTORY_t *trajectory,
                            float position_deg);
 
 /**
@@ -47,7 +47,7 @@ bool GIMBAL_Trajectory_Init(GIMBAL_Trajectory_t *trajectory,
  * @param duration_s 到达目标的时间，单位s，必须大于零
  * @return 参数有效时返回true
  */
-bool GIMBAL_Trajectory_SetTarget(GIMBAL_Trajectory_t *trajectory,
+bool TRAJECTORY_SetTarget(TRAJECTORY_t *trajectory,
                                 float target_deg,
                                 float duration_s);
 
@@ -56,10 +56,10 @@ bool GIMBAL_Trajectory_SetTarget(GIMBAL_Trajectory_t *trajectory,
  * @param dt_s 本次控制周期，单位s
  * @return 参数有效时返回true
  */
-bool GIMBAL_Trajectory_Update(GIMBAL_Trajectory_t *trajectory,
+bool TRAJECTORY_Update(TRAJECTORY_t *trajectory,
                              float dt_s);
 
-float GIMBAL_SmoothPitch(float target_deg);
+float TRAJECTORY_SmoothPitch(float target_deg);
 
 
 /**
@@ -68,10 +68,10 @@ float GIMBAL_SmoothPitch(float target_deg);
  * @note 目标改变后从当前输出重新计时；仅保证位置连续，不保证导数连续。
  * @note 高频变化目标会反复重规划；调用者负责目标限位及反馈离线处理。
  */
-float GIMBAL_SmoothPitchSigmoid(float target_deg);
+float TRAJECTORY_SmoothPitchSigmoid(float target_deg);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* GIMBAL_TRAJECTORY_H */
+#endif /* TRAJECTORY_H */

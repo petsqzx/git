@@ -46,6 +46,7 @@ stm32h723_car2\pid.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portabl
 stm32h723_car2\pid.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
 stm32h723_car2\pid.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
 stm32h723_car2\pid.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+stm32h723_car2\pid.o: ./UserCode/Modlues/Algorithm/Inc/filter.h
 stm32h723_car2\pid.o: ./UserCode/BSP/Inc/BSP_CAN.h
 stm32h723_car2\pid.o: ../Core/Inc/fdcan.h
 stm32h723_car2\pid.o: ./UserCode/BSP/Inc/BSP_CAN_Config.h

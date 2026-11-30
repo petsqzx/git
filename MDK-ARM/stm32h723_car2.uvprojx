@@ -816,14 +816,24 @@
               <FilePath>.\UserCode\Modlues\Device\Inc\vision_protocol.h</FilePath>
             </File>
             <File>
-              <FileName>gimbal_trajectory.c</FileName>
+              <FileName>vision_link.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\UserCode\Modlues\Algorithm\Src\gimbal_trajectory.c</FilePath>
+              <FilePath>.\UserCode\Modlues\Device\Src\vision_link.c</FilePath>
             </File>
             <File>
-              <FileName>gimbal_trajectory.h</FileName>
+              <FileName>vision_link.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\UserCode\Modlues\Algorithm\Inc\gimbal_trajectory.h</FilePath>
+              <FilePath>.\UserCode\Modlues\Device\Inc\vision_link.h</FilePath>
+            </File>
+            <File>
+              <FileName>trajectory.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\UserCode\Modlues\Algorithm\Src\trajectory.c</FilePath>
+            </File>
+            <File>
+              <FileName>trajectory.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\UserCode\Modlues\Algorithm\Inc\trajectory.h</FilePath>
             </File>
             <File>
               <FileName>waveform.c</FileName>
@@ -834,6 +844,16 @@
               <FileName>waveform.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\UserCode\Modlues\Algorithm\Inc\waveform.h</FilePath>
+            </File>
+            <File>
+              <FileName>filter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\UserCode\Modlues\Algorithm\Src\filter.c</FilePath>
+            </File>
+            <File>
+              <FileName>filter.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\UserCode\Modlues\Algorithm\Inc\filter.h</FilePath>
             </File>
             <File>
               <FileName>dm.h</FileName>

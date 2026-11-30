@@ -1,4 +1,4 @@
-#include "gimbal_trajectory.h"
+#include "trajectory.h"
 #include "main.h"
 
 #include <math.h>
@@ -13,7 +13,7 @@
 /**
  * @brief 初始化规划器，初始速度和加速度为零
  */
-bool GIMBAL_Trajectory_Init(GIMBAL_Trajectory_t *trajectory,
+bool TRAJECTORY_Init(TRAJECTORY_t *trajectory,
                            float position_deg)
 {
     if (trajectory == NULL || !isfinite(position_deg))
@@ -21,7 +21,7 @@ bool GIMBAL_Trajectory_Init(GIMBAL_Trajectory_t *trajectory,
         return false;
     }
 
-    *trajectory = (GIMBAL_Trajectory_t){0};
+    *trajectory = (TRAJECTORY_t){0};
     trajectory->position_deg = position_deg;
     trajectory->target_deg = position_deg;
 
@@ -31,7 +31,7 @@ bool GIMBAL_Trajectory_Init(GIMBAL_Trajectory_t *trajectory,
 /**
  * @brief 保持当前规划位置、速度和加速度连续，重新规划到目标
  */
-bool GIMBAL_Trajectory_SetTarget(GIMBAL_Trajectory_t *trajectory,
+bool TRAJECTORY_SetTarget(TRAJECTORY_t *trajectory,
                                 float target_deg,
                                 float duration_s)
 {
@@ -89,7 +89,7 @@ bool GIMBAL_Trajectory_SetTarget(GIMBAL_Trajectory_t *trajectory,
 /**
  * @brief 推进曲线并计算当前规划角度、角速度和角加速度
  */
-bool GIMBAL_Trajectory_Update(GIMBAL_Trajectory_t *trajectory,
+bool TRAJECTORY_Update(TRAJECTORY_t *trajectory,
                              float dt_s)
 {
     if (trajectory == NULL || !isfinite(dt_s) || dt_s < 0.0f)
@@ -142,9 +142,9 @@ bool GIMBAL_Trajectory_Update(GIMBAL_Trajectory_t *trajectory,
  * @return 当前规划角度，单位°
  * @note 首次调用以传入角度作为起点；仅供一个轴、一个任务使用
  */
-float GIMBAL_SmoothPitch(float target_deg)
+float TRAJECTORY_SmoothPitch(float target_deg)
 {
-    static GIMBAL_Trajectory_t trajectory;
+    static TRAJECTORY_t trajectory;
     static bool initialized = false;
     static uint32_t last_tick = 0U;
 
@@ -157,7 +157,7 @@ float GIMBAL_SmoothPitch(float target_deg)
 
     if (!initialized)
     {
-        GIMBAL_Trajectory_Init(&trajectory, target_deg);
+        TRAJECTORY_Init(&trajectory, target_deg);
         last_tick = now_tick;
         initialized = true;
 
@@ -168,11 +168,11 @@ float GIMBAL_SmoothPitch(float target_deg)
     last_tick = now_tick;
 
     //先推进旧轨迹，再从当前规划状态更新目标
-    GIMBAL_Trajectory_Update(&trajectory, dt_s);
+    TRAJECTORY_Update(&trajectory, dt_s);
 
-    GIMBAL_Trajectory_SetTarget(&trajectory,
+    TRAJECTORY_SetTarget(&trajectory,
                                 target_deg,
-                                GIMBAL_SMOOTH_DURATION_S);
+                                TRAJECTORY_SMOOTH_DURATION_S);
 
     return trajectory.position_deg;
 }
@@ -184,7 +184,7 @@ float GIMBAL_SmoothPitch(float target_deg)
  * @note 参考：https://blog.csdn.net/jiesunliu3215/article/details/139193610
  * @note 增大flexible使两端更缓、中间更陡；不限制速度、加速度或jerk。
  */
-float GIMBAL_SmoothPitchSigmoid(float target_deg)
+float TRAJECTORY_SmoothPitchSigmoid(float target_deg)
 {
     static bool initialized = false;
     static uint32_t last_tick = 0U;
@@ -195,8 +195,8 @@ float GIMBAL_SmoothPitchSigmoid(float target_deg)
     static float sigmoid_start = 0.0f;
     static float sigmoid_scale = 1.0f;
 
-    const float duration_s = GIMBAL_SIGMOID_DURATION_S;
-    const float flexible = GIMBAL_SIGMOID_FLEXIBLE;
+    const float duration_s = TRAJECTORY_SIGMOID_DURATION_S;
+    const float flexible = TRAJECTORY_SIGMOID_FLEXIBLE;
     uint32_t now_tick = HAL_GetTick();
 
     if (!isfinite(target_deg) || !isfinite(duration_s) ||

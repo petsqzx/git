@@ -59,6 +59,7 @@ stm32h723_car2\gimbal_task.o: ./UserCode/Task/Inc/shoot_task.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Apps/Inc/shoot_control.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Algorithm/Inc/PID.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Task/Inc/data_task.h
+stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Device/Inc/vision_link.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Device/Inc/vision_protocol.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Device/Inc/IMU.h
 stm32h723_car2\gimbal_task.o: ./UserCode/BSP/Inc/BSP_UART.h
@@ -66,6 +67,6 @@ stm32h723_car2\gimbal_task.o: ../Core/Inc/usart.h
 stm32h723_car2\gimbal_task.o: ./UserCode/BSP/Inc/BSP_Time.h
 stm32h723_car2\gimbal_task.o: ./UserCode/BSP/Inc/BSP_Math.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Apps/Inc/Gimbal_Control.h
-stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Algorithm/Inc/gimbal_trajectory.h
+stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Algorithm/Inc/trajectory.h
 stm32h723_car2\gimbal_task.o: ./UserCode/Modlues/Algorithm/Inc/waveform.h
 stm32h723_car2\gimbal_task.o: ../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h

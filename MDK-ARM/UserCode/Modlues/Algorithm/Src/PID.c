@@ -1,5 +1,6 @@
 // 个人文件
 #include "PID.h"
+#include "filter.h"
 #include "BSP_CAN.h"
 #include "BSP_Math.h"
 #include "BSP_Time.h"
@@ -126,7 +127,7 @@ void PID_SMC_E(PID *Pid, float SetValue, float CurValue)
 
 	// D 项：对测量值微分先行+ 一阶低通滤波，避免 setpoint 跳变导致 derivative kick
 	float measure_dot = (CurValue - Pid->prev_measure) / Pid->dt_s;
-	Pid->d_state = Pid->d_state + Pid->d_alpha * (measure_dot - Pid->d_state);
+	Pid->d_state = FILTER_LowPassUpdate(Pid->d_state, measure_dot, Pid->d_alpha);
 	Pid->prev_measure = CurValue;
 
 	Pid->SMC_Out = Pid->smc_k * sat(Pid->err, Pid->phi);
@@ -162,8 +163,8 @@ void PID_DOM_E(PID *Pid, float SetValue, float CurValue)
 
 	Pid->interr = Clamp(Pid->interr, -Pid->IntMax, Pid->IntMax);
 	// 微分先行+一阶低通滤
-	float alpha = Pid->d_alpha; // 0~1
-	Pid->d_state = Pid->d_state + alpha * (Wrap_pi_deg(CurValue - Pid->prev_measure) / Pid->dt_s - Pid->d_state);
+	float measure_dot = Wrap_pi_deg(CurValue - Pid->prev_measure) / Pid->dt_s;
+	Pid->d_state = FILTER_LowPassUpdate(Pid->d_state, measure_dot, Pid->d_alpha);
 	Pid->prev_measure = CurValue;
 	// PID计算
 	Pid->Kp_Out = Pid->kp * Pid->err;
@@ -207,7 +208,9 @@ void PID_Angle_E(PID *Pid, float SetValue, float CurValue)
 	Pid->prev_measure = CurValue;
 	
 	// 5. 一阶低通滤波 (使用结构体保存的历史变量)
-	float measure_dot_filtered = Pid->d_alpha * Pid->d_filtered_prev + (1.0f - Pid->d_alpha) * measure_dot;
+	// 角度环的 d_alpha 是历史值权重，调用时转换成新值权重
+	float measure_dot_filtered = FILTER_LowPassUpdate(
+	    Pid->d_filtered_prev, measure_dot, 1.0f - Pid->d_alpha);
 	Pid->d_filtered_prev = measure_dot_filtered; // 保存历史状态
 	
 	// 6. PID计算
