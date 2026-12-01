@@ -29,7 +29,7 @@ extern "C" {
 #define SHOOT_FEED_DEG_PER_SHOT        36.0f                                   //每发转动角度(单位：度;拨盘侧多圈角度;正负号表示拨盘转动方向)   360°/齿轮数
 #define SHOOT_FEED_READY_DEG           300.0f                                  //到位容忍角度(单位：度;电机侧多圈角度)
 #define SHOOT_FEED_READY_RPM           500.0f                                  //到位容忍速度(单位：rpm)
-#define SHOOT_JAM_THRESHOLD            300                                     //卡弹判定时间(单位：ms)
+#define SHOOT_JAM_THRESHOLD            5000                                     //卡弹判定时间(单位：ms)
 #define SHOOT_BATCH_LIMIT              1                                       //分批发射时每批的数量上限
 #define SHOOT_JAM_TICK_STEP            1                                       //到位时间步进长度，由运行周期决定,1ms
 #define SHOOT_FEEDER_REVERSE_RPM       5000.0f                                 //电机侧退弹速度(单位：rpm)

@@ -6,28 +6,28 @@
 #include "usart.h"
 #include "BSP_Time.h"
 #include "Gimbal_control.h"
+#include "cmsis_os2.h"
 //#include "Remote.h"
 //#include "DevicesMonitor.h"
 //#include "JudgeSystem.h"
 //#include "Ctrl_Cmds.h"
 // 提供文件
-#include "cmsis_os2.h"
 
-uint8_t imu_handler_buf[UART_FRAME_BUF_SIZE];
+/* ======================== 函数声明 ======================== */
+void Data_Task(void *argument);
+static void DATA_DebugVofa(const GIMBAL_Control_t *control, const IMU_Data *imu_data);
+
+
 /* ======================== 私有变量 ======================== */
-
+uint8_t imu_handler_buf[UART_FRAME_BUF_SIZE];
 static osThreadId_t DataHandle;
 
-
-void Data_Task(void *argument);
-static void GIMBAL_DebugVofa1(const GIMBAL_Control_t *control, const IMU_Data *imu_data);
 
 /**
  * @brief 创建接受数据任务
  */
 uint8_t Data_TaskCreate(void)
 {
-    //heartbeat = HAL_GetTick();
     const osThreadAttr_t Data_attributes = {
         .name = "Data",
         .stack_size = 256 * 4,
@@ -82,7 +82,7 @@ void Data_Task(void *argument)
     //    Ctrl_Cmds_Fun.Ctrl_Cmds_Update(&ctrl);
     //    设备监控
     //    DevicesMonitor_Fun.Devices_Check();
-				//GIMBAL_DebugVofa1(&gimbal,&imu);                       //add_vision
+				//DATA_DebugVofa(&gimbal,&imu);                       //add_vision
 				
        osDelay(1);
    }
@@ -97,7 +97,7 @@ void Data_Task(void *argument)
 /* ======================== 内部函数 ======================== */
 
 /** @brief 发送一次VOFA调试数据，在本周期控制后调用 */
-static void GIMBAL_DebugVofa1(const GIMBAL_Control_t *control, const IMU_Data *imu_data)
+static void DATA_DebugVofa(const GIMBAL_Control_t *control, const IMU_Data *imu_data)
 {
     //每10ms发送一次
     // static uint32_t last_vofa_tick;

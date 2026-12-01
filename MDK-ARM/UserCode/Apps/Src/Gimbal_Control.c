@@ -168,7 +168,7 @@ static void GIMBAL_UpdateFeedback(GIMBAL_Control_t *gimbal, const IMU_Data *imu)
     GIMBAL_UpdateAxis(gimbal);
     GIMBAL_UpdateWorldData(gimbal);
     GIMBAL_UpdateChassisData(gimbal);
-  //  GIMBAL_UpdatePitchLimit(gimbal);
+   // GIMBAL_UpdatePitchLimit(gimbal);
     GIMBAL_UpdateCMD(gimbal);
 }
 
@@ -231,7 +231,7 @@ static void GIMBAL_ControlNormal(GIMBAL_Control_t *gimbal)
 		else pitch_fdfor = GIMBAL_PitchFeedForwardCalculateUp(gimbal->axis.pitch);
 #endif
     
-    gimbal->pid.pitch_position.PID_Out = gimbal->pid.pitch_position.PID_Out + pitch_fdfor;
+    
     PID_Base_E(&gimbal->pid.yaw_speed,
               GIMBAL_YAW_DIRECTION * gimbal->pid.yaw_position.PID_Out,
               gimbal->motors.yaw.observer.dq_est);
@@ -245,7 +245,7 @@ static void GIMBAL_ControlNormal(GIMBAL_Control_t *gimbal)
         GIMBAL_ANGLE_MAX_OUTPUT
     );
 		
-		//gimbal->pid.pitch_position.PID_Out +=  pitch_fdfor;
+	gimbal->pid.pitch_position.PID_Out +=  pitch_fdfor;
 		
     //DJI_Fun.DJI_Fill(&gimbal->motors.yaw, -gimbal->pid.yaw_speed.PID_Out);
 		DJI_Fun.DJI_Fill(&gimbal->motors.yaw, gimbal->pid.yaw_speed.PID_Out);

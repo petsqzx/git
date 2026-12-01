@@ -12,13 +12,15 @@
 #include "math.h"
 #include <stdbool.h>
 
+/* ======================== 函数声明 ======================== */
+void Gimbal_Task(void *argument);
 static void GIMBAL_DebugSingleMotor(GIMBAL_Control_t *control, float pitch_target_rpm, float pitch_target_deg, float yaw_target_rpm, float yaw_target_deg);
 static void GIMBAL_DebugVofa(const GIMBAL_Control_t *control, const IMU_Data *imu_data);
 static float GIMBAL_CalculateYawFeedforward(float angle_deg, float target_rpm);
 
 static osThreadId_t GimbalHandle;
 
-void Gimbal_Task(void *argument);
+
 
 #if GIMBAL_DEBUG_SINGLE_MOTOR
 //pitch测试

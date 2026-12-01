@@ -42,7 +42,7 @@ bool VISION_LinkInit(void)
     VISION_PROTOCOL_Init(&vision_parser, NULL, NULL);
     Uart_Init_DMA(&huart3); //整个启动过程中仅初始化一次
     return Uart_Get(&huart3) != NULL &&
-           huart3.RxState == HAL_UART_STATE_BUSY_RX;
+           huart3.RxState == HAL_UART_STATE_BUSY_RX;                //usart缓冲区指针分配成功 + usart3串口正在接受状态
 }
 
 /** @brief 读取本轮已缓存的串口数据，收到完整新帧时更新视觉快照 */

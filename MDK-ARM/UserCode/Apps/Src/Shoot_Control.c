@@ -186,7 +186,16 @@ static void SHOOT_CheckJam(SHOOT_Control_t *shoot)
     if (shoot->feeder_mode != SHOOT_FEEDER_OFF &&
         abs(shoot->motors.feeder.feedback.current) > SHOOT_JAM_CURRENT && abs(shoot->motors.feeder.feedback.rpm) < SHOOT_JAM_RPM)
     {
+
         shoot->feed.jam_ticks += SHOOT_JAM_TICK_STEP;
+#if !NO_REVERSE
+        if (shoot->feed.jam_ticks > SHOOT_JAM_THRESHOLD)
+        {
+            shoot->feed.jam_level = 3U; //堵转故障锁定
+            shoot->feeder_mode = SHOOT_FEEDER_OFF;
+        }
+#endif
+#if NO_REVERSE
         if (shoot->feed.jam_ticks > SHOOT_JAM_THRESHOLD)
         {
             shoot->feed.jam_level = 1; //卡弹置位，上层装载器查询，退两弹
@@ -206,6 +215,7 @@ static void SHOOT_CheckJam(SHOOT_Control_t *shoot)
             shoot->feed.jam_level = 3;
             shoot->feeder_mode = SHOOT_FEEDER_OFF; //失能，需人工清除jam_level
         }
+#endif
     }
     else
     {
@@ -397,12 +407,21 @@ static void SHOOT_RunFeederMode(SHOOT_Control_t *shoot)
     case SHOOT_FEEDER_RUN:
         SHOOT_RunFeedState(shoot);
         break;
+#if !NO_REVERSE
+    case SHOOT_FEEDER_REVERSE:
+    case SHOOT_FEEDER_RECOVER:
+    shoot->feeder_mode = SHOOT_FEEDER_OFF;
+    SHOOT_FeederOff(shoot);
+    break;
+#endif
+#if NO_REVERSE
     case SHOOT_FEEDER_REVERSE:
         SHOOT_FeederReverse(shoot);
         break;
     case SHOOT_FEEDER_RECOVER:
         SHOOT_FeederRecover(shoot);
         break;
+#endif
     default:
         shoot->feeder_mode = SHOOT_FEEDER_OFF;
         break;
@@ -497,7 +516,7 @@ void SHOOT_Update(SHOOT_Control_t *shoot)
      {
 			  cmd.add_shots++;
         last_vofa_tick = fire_tick;
-		 }
+	 }
 		 
     //失能优先于所有状态机，复位待执行动作并直接输出零电流
     if (!cmd.enabled || !shoot->online)
@@ -505,10 +524,13 @@ void SHOOT_Update(SHOOT_Control_t *shoot)
         shoot->flywheel_mode = SHOOT_FLYWHEEL_OFF;
         shoot->feeder_mode = SHOOT_FEEDER_OFF;
         shoot->speed.flywheel_rpm = 0.0f;
+        
+        //拨弹盘保持当前位置，不产生运动
         memset(&shoot->feed, 0, sizeof(shoot->feed));
         shoot->feed.angle_deg = shoot->motors.feeder.feedback.angle_multi;
         shoot->feed.target_deg = shoot->feed.angle_deg;
         shoot->feed.start_deg = shoot->feed.angle_deg;
+
         Clear_PID(&shoot->pid.flywheel_left);
         Clear_PID(&shoot->pid.flywheel_right);
         // Clear_PID(&shoot->pid.flywheel_left2);         //add_dji
@@ -542,8 +564,8 @@ void SHOOT_CheckOnline(SHOOT_Control_t *shoot)
     // DJI_Fun.DJI_Check(&shoot->motors.flywheel_right2);
     DJI_Fun.DJI_Check(&shoot->motors.feeder);
 #if !SHOOT_DEBUG_ONLY_FEEDER
-    //if (shoot->motors.flywheel_left.online == 0 || shoot->motors.flywheel_right.online == 0 || shoot->motors.feeder.online == 0)
-		if (shoot->motors.flywheel_left.online == 0 || shoot->motors.flywheel_right.online == 0 )
+    if (shoot->motors.flywheel_left.online == 0 || shoot->motors.flywheel_right.online == 0 || shoot->motors.feeder.online == 0)
+	//	if (shoot->motors.flywheel_left.online == 0 || shoot->motors.flywheel_right.online == 0 )
     {
         shoot->online = 0;
     }
